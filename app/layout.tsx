@@ -3,6 +3,7 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/instrument-sans";
 
 import "./globals.css";
+import { Header } from "@/components/layout/Header";
 import { Providers } from "@/components/providers/Providers";
 import { FluidBackground } from "@/components/ui/FluidBackground";
 import { site } from "@/lib/site";
@@ -42,7 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
+          {/* Background and nav live in the layout, so they persist across / and /lab. */}
           <FluidBackground />
+          <Header />
           {children}
         </Providers>
       </body>

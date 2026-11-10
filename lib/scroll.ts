@@ -27,14 +27,25 @@ export function scrollToId(id: string) {
   history.replaceState(null, "", `#${id}`);
 }
 
-export function scrollToTop() {
+export function scrollToTop(options: { immediate?: boolean } = {}) {
   if (instance) {
-    instance.scrollTo(0, { duration: 1.4 });
+    instance.scrollTo(0, options.immediate ? { immediate: true } : { duration: 1.4 });
   } else {
     window.scrollTo({
       top: 0,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      behavior: options.immediate || prefersReducedMotion() ? "auto" : "smooth",
     });
   }
-  history.replaceState(null, "", window.location.pathname);
+}
+
+/** Freeze page scroll (for modals). Returns a function that restores it. */
+export function lockScroll() {
+  const root = document.documentElement;
+  const previous = root.style.overflow;
+  instance?.stop();
+  root.style.overflow = "hidden";
+  return () => {
+    root.style.overflow = previous;
+    instance?.start();
+  };
 }

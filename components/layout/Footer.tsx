@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 
+import { copyToClipboard } from "@/lib/clipboard";
 import { PALETTE } from "@/lib/palette";
 import { site, socials } from "@/lib/site";
 
@@ -15,20 +16,7 @@ export function Footer() {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(site.email);
-    } catch {
-      // Clipboard can be blocked (insecure context, permissions). Fall back to a hidden textarea.
-      const ta = document.createElement("textarea");
-      ta.value = site.email;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
+    if (!(await copyToClipboard(site.email))) return;
     setCopied(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2200);
@@ -99,7 +87,7 @@ export function Footer() {
 
         <p className="mt-14 text-sm text-slate-500 dark:text-slate-500">
           &copy; {site.year} {site.brand}
-          {site.tld}. Designed and built with love.
+          {site.tld}. Designed and built by hand with Next.js.
         </p>
       </div>
     </footer>

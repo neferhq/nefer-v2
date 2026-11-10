@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowUpRight, Check, FlaskConical, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -63,7 +63,7 @@ export function Services() {
               })}
             </ul>
 
-            <div className="mt-10">
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <Magnetic className="inline-block">
                 <Button href={site.businessUrl} size="lg">
                   Start a project with {site.brand}
@@ -71,6 +71,9 @@ export function Services() {
                   <ArrowUpRight className="size-[18px]" aria-hidden="true" />
                 </Button>
               </Magnetic>
+              <Button href="/lab" variant="secondary" size="lg">
+                Explore Nefer Lab
+              </Button>
             </div>
           </div>
 
@@ -170,8 +173,45 @@ export function Services() {
               );
             })}
           </ul>
+
+          <div className="lg:col-span-12">
+            <LabCard />
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Highlight card that points to the sibling programme at /lab. */
+function LabCard() {
+  return (
+    <SpotlightCard
+      color={PALETTE.violet}
+      size={520}
+      className="rounded-2xl border border-slate-900/10 bg-white/50 dark:border-white/10 dark:bg-white/[0.03]"
+    >
+      <div className="flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-start gap-5">
+          <span
+            aria-hidden="true"
+            className="aurora-fill grid size-12 shrink-0 place-items-center rounded-2xl text-white"
+          >
+            <FlaskConical className="size-6" />
+          </span>
+          <div>
+            <h3 className="font-display text-2xl font-semibold tracking-tight">Nefer Lab</h3>
+            <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+              Online coding mentorship for kids, teens and students. 80% hands-on, beginner-friendly,
+              and the first intro session is free.
+            </p>
+          </div>
+        </div>
+        <Button href="/lab" variant="secondary" size="lg" className="shrink-0">
+          See programs and pricing
+          <ArrowUpRight className="size-[18px]" aria-hidden="true" />
+        </Button>
+      </div>
+    </SpotlightCard>
   );
 }

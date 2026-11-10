@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -16,7 +17,10 @@ type Size = "sm" | "md" | "lg";
 interface BaseProps {
   variant?: Variant;
   size?: Size;
+  /** Classes for the face (the visible pill). */
   className?: string;
+  /** Classes for the outer element, e.g. "w-full" to stretch the button. */
+  wrapperClassName?: string;
   children: ReactNode;
 }
 
@@ -54,12 +58,12 @@ const GLOW =
  * The primary variant gets a four-colour glow underlay on hover.
  */
 export function Button(props: ButtonProps) {
-  const { variant = "primary", size = "md", className, children } = props;
+  const { variant = "primary", size = "md", className, wrapperClassName, children } = props;
 
   const face = (
     <span
       className={cn(
-        "relative z-10 inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap",
+        "relative z-10 inline-flex flex-1 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap",
         "transition-colors duration-300",
         SIZES[size],
         VARIANTS[variant],
@@ -79,14 +83,17 @@ export function Button(props: ButtonProps) {
       />
     ) : null;
 
-  const outer =
-    "group relative inline-flex rounded-full transition-transform duration-200 active:scale-[0.97] focus-visible:outline-offset-4";
+  const outer = cn(
+    "group relative inline-flex rounded-full transition-transform duration-200 active:scale-[0.97] focus-visible:outline-offset-4",
+    wrapperClassName,
+  );
 
   if (props.href !== undefined) {
     const {
       variant: _variant,
       size: _size,
       className: _className,
+      wrapperClassName: _wrapperClassName,
       children: _children,
       href,
       onClick,
@@ -94,6 +101,9 @@ export function Button(props: ButtonProps) {
     } = props;
     const isHash = href.startsWith("#");
     const isExternal = /^https?:\/\//.test(href);
+    // "/handbook.pdf" is a static file, not a page, so it must not go through the client router.
+    const isFile = /\.[a-z0-9]{2,5}$/i.test(href.split(/[?#]/)[0]);
+    const isRoute = href.startsWith("/") && !isFile;
 
     const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
       onClick?.(e);
@@ -102,6 +112,15 @@ export function Button(props: ButtonProps) {
         scrollToId(href.slice(1));
       }
     };
+
+    if (isRoute) {
+      return (
+        <Link {...anchor} href={href} onClick={handleClick} className={outer}>
+          {glow}
+          {face}
+        </Link>
+      );
+    }
 
     return (
       <a
@@ -122,6 +141,7 @@ export function Button(props: ButtonProps) {
     variant: _variant,
     size: _size,
     className: _className,
+    wrapperClassName: _wrapperClassName,
     children: _children,
     href: _href,
     type = "button",

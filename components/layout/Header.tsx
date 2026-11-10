@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -13,14 +15,32 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { navLinks, site } from "@/lib/site";
+import { labNavLinks, navLinks, site } from "@/lib/site";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/** A nav entry is either a section on the current page (`id`) or a route (`href`). */
+interface NavItem {
+  label: string;
+  id?: string;
+  href?: string;
+}
+
+const LINK_BASE = "relative block rounded-full px-3.5 py-1.5 text-sm transition-colors";
+const LINK_IDLE =
+  "text-slate-600 hover:text-ink dark:text-slate-400 dark:hover:text-white";
+
 export function Header() {
-  const links = useMemo(() => navLinks.filter((l) => l.ready), []);
+  const pathname = usePathname();
+  const isLab = pathname === "/lab" || pathname.startsWith("/lab/");
+
+  const items = useMemo<NavItem[]>(
+    () => (isLab ? [...labNavLinks] : navLinks.filter((l) => l.ready)),
+    [isLab],
+  );
+
   const [active, setActive] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -32,8 +52,9 @@ export function Header() {
 
   // Highlight the link of whichever section is crossing the middle of the viewport.
   useEffect(() => {
-    const targets = links
-      .map((l) => document.getElementById(l.id))
+    setActive(null);
+    const targets = items
+      .map((l) => (l.id ? document.getElementById(l.id) : null))
       .filter((el): el is HTMLElement => el !== null);
     if (targets.length === 0) return;
 
@@ -47,7 +68,10 @@ export function Header() {
     );
     targets.forEach((t) => io.observe(t));
     return () => io.disconnect();
-  }, [links]);
+  }, [items, pathname]);
+
+  // Close the mobile menu after navigating.
+  useEffect(() => setOpen(false), [pathname]);
 
   // Close the mobile menu on Escape or when the viewport grows past the breakpoint.
   useEffect(() => {
@@ -68,6 +92,16 @@ export function Header() {
     scrollToId(id);
   };
 
+  const onLogoClick = (e: React.MouseEvent) => {
+    setOpen(false);
+    // On the home page the logo scrolls to the top; elsewhere it follows the link to "/".
+    if (pathname === "/") {
+      e.preventDefault();
+      scrollToTop();
+      history.replaceState(null, "", "/");
+    }
+  };
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4">
       <motion.nav
@@ -80,56 +114,41 @@ export function Header() {
           scrolled && "bg-white/80 dark:bg-ink/70",
         )}
       >
-        <a
-          href="#top"
-          aria-label={`${site.brand}, back to top`}
-          onClick={(e) => {
-            e.preventDefault();
-            setOpen(false);
-            scrollToTop();
-          }}
+        <Link
+          href="/"
+          aria-label={isLab ? `${site.brand} Lab, back to ${site.brand}${site.tld}` : `${site.brand}, back to top`}
+          onClick={onLogoClick}
           className="rounded-full"
         >
-          <Logo />
-        </a>
+          <Logo suffix={isLab ? " Lab" : site.tld} />
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  go(link.id);
-                }}
-                aria-current={active === link.id ? "true" : undefined}
-                className={cn(
-                  "relative block rounded-full px-3.5 py-1.5 text-sm transition-colors",
-                  active === link.id
-                    ? "text-ink dark:text-white"
-                    : "text-slate-600 hover:text-ink dark:text-slate-400 dark:hover:text-white",
-                )}
-              >
-                {active === link.id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-slate-900/[0.07] dark:bg-white/10"
-                  />
-                )}
-                <span className="relative">{link.label}</span>
-              </a>
+          {items.map((item) => (
+            <li key={item.label}>
+              <NavLink item={item} active={active === item.id} onSection={go} />
             </li>
           ))}
+          {!isLab && (
+            <li>
+              <LabPill />
+            </li>
+          )}
         </ul>
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <div className="hidden sm:block">
-            <Button href={site.businessUrl} size="sm" className="gap-1.5">
-              Start a project
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Button>
+            {isLab ? (
+              <Button href="#register" size="sm">
+                Daftar
+              </Button>
+            ) : (
+              <Button href={site.businessUrl} size="sm" className="gap-1.5">
+                Start a project
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Button>
+            )}
           </div>
           <button
             type="button"
@@ -160,36 +179,131 @@ export function Header() {
               className="glass absolute left-0 right-0 top-full mt-2 origin-top rounded-3xl bg-white/90 p-2 md:hidden dark:bg-ink/90"
             >
               <ul className="flex flex-col">
-                {links.map((link) => (
-                  <li key={link.id}>
-                    <a
-                      href={`#${link.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        go(link.id);
-                      }}
-                      className={cn(
-                        "block rounded-2xl px-4 py-3 font-display text-lg",
-                        active === link.id
-                          ? "bg-slate-900/[0.06] dark:bg-white/10"
-                          : "hover:bg-slate-900/5 dark:hover:bg-white/5",
+                {items.map((item) => {
+                  const isActive = active === item.id;
+                  const cls = cn(
+                    "block rounded-2xl px-4 py-3 font-display text-lg",
+                    isActive
+                      ? "bg-slate-900/[0.06] dark:bg-white/10"
+                      : "hover:bg-slate-900/5 dark:hover:bg-white/5",
+                  );
+                  return (
+                    <li key={item.label}>
+                      {item.href ? (
+                        <Link href={item.href} className={cls}>
+                          {item.label}
+                        </Link>
+                      ) : (
+                        <a
+                          href={`#${item.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            go(item.id!);
+                          }}
+                          className={cls}
+                        >
+                          {item.label}
+                        </a>
                       )}
-                    >
-                      {link.label}
-                    </a>
+                    </li>
+                  );
+                })}
+                {!isLab && (
+                  <li className="px-2 pb-1 pt-2">
+                    <LabPill block />
                   </li>
-                ))}
+                )}
               </ul>
               <div className="p-2 pt-3 sm:hidden">
-                <Button href={site.businessUrl} className="w-full" size="md">
-                  Start a project with {site.brand}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Button>
+                {isLab ? (
+                  <Button href="#register" wrapperClassName="w-full" size="md">
+                    Daftar sekarang
+                  </Button>
+                ) : (
+                  <Button href={site.businessUrl} wrapperClassName="w-full" size="md">
+                    Start a project with {site.brand}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </Button>
+                )}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
     </header>
+  );
+}
+
+function NavLink({
+  item,
+  active,
+  onSection,
+}: {
+  item: NavItem;
+  active: boolean;
+  onSection: (id: string) => void;
+}) {
+  const inner = (
+    <>
+      {active && (
+        <motion.span
+          layoutId="nav-pill"
+          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+          className="absolute inset-0 rounded-full bg-slate-900/[0.07] dark:bg-white/10"
+        />
+      )}
+      <span className="relative">{item.label}</span>
+    </>
+  );
+  const cls = cn(LINK_BASE, active ? "text-ink dark:text-white" : LINK_IDLE);
+
+  if (item.href) {
+    return (
+      <Link href={item.href} className={cls}>
+        {inner}
+      </Link>
+    );
+  }
+  return (
+    <a
+      href={`#${item.id}`}
+      onClick={(e) => {
+        e.preventDefault();
+        onSection(item.id!);
+      }}
+      aria-current={active ? "true" : undefined}
+      className={cls}
+    >
+      {inner}
+    </a>
+  );
+}
+
+/**
+ * Link to /lab: a pill with a slowly panning four-colour border and a live dot,
+ * so the sibling programme reads as a destination, not just another section.
+ */
+function LabPill({ block }: { block?: boolean }) {
+  return (
+    <Link
+      href="/lab"
+      className={cn(
+        "aurora-fill group relative rounded-full p-px shadow-[0_0_22px_-6px_rgb(139_92_246/0.65)] transition-shadow duration-300 hover:shadow-[0_0_28px_-4px_rgb(139_92_246/0.85)]",
+        block ? "flex" : "inline-flex",
+      )}
+    >
+      <span
+        className={cn(
+          "flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-ink dark:bg-[#0d1322] dark:text-white",
+          block && "w-full justify-center py-3 font-display text-lg font-normal",
+        )}
+      >
+        <span className="relative flex size-1.5" aria-hidden="true">
+          <span className="absolute inset-0 animate-ping-soft rounded-full bg-brand-violet motion-reduce:hidden" />
+          <span className="relative size-1.5 rounded-full bg-brand-violet" />
+        </span>
+        Nefer Lab
+      </span>
+    </Link>
   );
 }
