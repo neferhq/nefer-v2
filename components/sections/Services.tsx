@@ -41,8 +41,8 @@ export function Services() {
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-600 dark:text-slate-400">
               {site.brand}
-              {site.tld} is my freelance studio for web development and UI/UX design. You work with
-              one person, talk directly, and get a launch date you can plan around.
+              {site.tld} is a freelance studio for web development and UI/UX design. You work with
+              a person, talk directly, and get a launch date you can plan around.
             </p>
 
             <ul className="mt-8 space-y-4">
@@ -202,8 +202,7 @@ function LabCard() {
           <div>
             <h3 className="font-display text-2xl font-semibold tracking-tight">Nefer Lab</h3>
             <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
-              Online coding mentorship for kids, teens and students. 80% hands-on, beginner-friendly,
-              and the first intro session is free.
+              Online coding mentorship for kids, teens and students. Beginner-friendly.
             </p>
           </div>
         </div>

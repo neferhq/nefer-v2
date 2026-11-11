@@ -11,8 +11,8 @@ export const lab = {
   whatsapp: "6285196957554",
   whatsappDisplay: "+62 851-9695-7554",
   /** Put the file at public/Nefer-Lab-Handbook.pdf */
-  handbookUrl: "/Nefer-Lab-Handbook.pdf",
-  badge: "Online Coding Mentorship Program • 2026",
+  handbookUrl: "https://drive.google.com/file/d/1iv2N8Dv02mY0ZHA3zkbrII1YTsrbjsCk/view",
+  badge: "Online Coding Mentorship Program",
   trial: { day: 20, hour: 19, label: "19.00 – 19.30 WIB", quota: 5 },
 } as const;
 
@@ -126,7 +126,7 @@ export interface LabPackage {
 export const packages: LabPackage[] = [
   {
     id: "trial",
-    name: "Sesi Perkenalan",
+    name: "Trial Session",
     audience: "Free trial",
     accent: "emerald",
     price: "Gratis",
@@ -140,7 +140,7 @@ export const packages: LabPackage[] = [
   },
   {
     id: "private",
-    name: "Paket Privat",
+    name: "Private Package",
     audience: "1-on-1",
     accent: "violet",
     price: "Rp 360.000",
@@ -158,7 +158,7 @@ export const packages: LabPackage[] = [
   },
   {
     id: "semi",
-    name: "Paket Semi-Privat",
+    name: "Semi-Private Package",
     audience: "2–3 anak",
     accent: "blue",
     price: "Rp 260.000",
@@ -170,7 +170,7 @@ export const packages: LabPackage[] = [
   },
   {
     id: "adult",
-    name: "Paket Khusus 18+",
+    name: "18+ y.o Package",
     audience: "Mahasiswa dan umum",
     accent: "crimson",
     price: "Sesuai kebutuhan",
@@ -259,7 +259,7 @@ export function validate(v: RegistrationValues): RegistrationErrors {
 
   if (v.usia) {
     const age = Number(v.usia);
-    if (!Number.isInteger(age) || age < 5 || age > 80) errors.usia = "Isi usia antara 5 dan 80 tahun.";
+    if (!Number.isInteger(age) || age < 5 || age > 80) errors.usia = "Isi usia Peserta";
   }
 
   if (!v.track) errors.track = "Pilih track belajar.";

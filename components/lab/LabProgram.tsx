@@ -21,7 +21,7 @@ export function LabProgram() {
             Satu mentor, empat jalur belajar.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-            Pilih jalur sesuai usia dan tujuanmu. Semua kelas 80% praktik, jadi kamu pulang dengan
+            Pilih jalur sesuai usia dan tujuan. Semua kelas 80% praktik, jadi
             project yang benar-benar jalan, bukan sekadar catatan.
           </p>
         </div>

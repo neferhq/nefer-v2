@@ -24,9 +24,9 @@ const settle: Variants = {
 };
 
 const facts = [
-  { text: "Sesi perkenalan gratis setiap tanggal 20", color: PALETTE.emerald },
+  { text: "Free trial class", color: PALETTE.emerald },
   { text: "Online via Zoom / Google Meet", color: PALETTE.blue },
-  { text: "Untuk anak, remaja, hingga mahasiswa", color: PALETTE.violet },
+  { text: "For kids, teenagers, student", color: PALETTE.violet },
 ];
 
 export function LabHero() {
@@ -75,14 +75,14 @@ export function LabHero() {
           className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400"
         >
           Divisi edukasi dari Nefer.id yang membawa pengalaman langsung industri software ke kelas
-          mentoring interaktif (80% Hands-on Coding, 20% Konsep) untuk anak, remaja, hingga
+          mentoring interaktif (Hands-on Coding & Konsep) untuk anak, remaja, hingga
           mahasiswa.
         </motion.p>
 
         <motion.div variants={settle} className="mt-10 flex flex-wrap items-center gap-3">
           <Magnetic className="w-full sm:w-auto">
             <Button href="#register" size="lg" wrapperClassName="w-full sm:w-auto">
-              Daftar Sekarang
+              Register Now
               <ArrowDown className="size-[18px]" aria-hidden="true" />
             </Button>
           </Magnetic>
@@ -95,7 +95,7 @@ export function LabHero() {
             wrapperClassName="w-full sm:w-auto"
           >
             <FileText className="size-[18px]" aria-hidden="true" />
-            Lihat Class Handbook (PDF)
+            View Class Handbook (PDF)
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Button>
           <Button
@@ -106,7 +106,7 @@ export function LabHero() {
             onClick={() => setPreviewOpen(true)}
           >
             <Eye className="size-[18px]" aria-hidden="true" />
-            Pratinjau
+            Preview
           </Button>
         </motion.div>
 

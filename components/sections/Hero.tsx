@@ -75,8 +75,8 @@ export function Hero() {
           variants={settle}
           className="mt-8 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400"
         >
-          I&rsquo;m a frontend engineer and UI/UX designer. I build fast, accessible websites and
-          web apps for startups and growing businesses, and I take them from first sketch to live
+          We provide Website & UI/UX services, build fast, accessible websites and
+          web apps for startups and growing businesses, and we take them from first sketch to live
           deploy through {site.brand}
           {site.tld}.
         </motion.p>
@@ -84,7 +84,7 @@ export function Hero() {
         <motion.div variants={settle} className="mt-10 flex flex-wrap items-center gap-3">
           <Magnetic>
             <Button href="#projects" size="lg">
-              Explore work
+              Explore works
               <ArrowDown className="size-[18px]" aria-hidden="true" />
             </Button>
           </Magnetic>

@@ -39,7 +39,7 @@ export function LabPackages() {
             Mulai gratis, lanjut kalau cocok.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-            Coba satu sesi perkenalan dulu. Kalau seru, pilih format belajar yang paling pas untuk
+            Coba satu sesi perkenalan dulu. Kalau cocok, pilih format belajar yang paling pas untuk
             peserta.
           </p>
         </div>
