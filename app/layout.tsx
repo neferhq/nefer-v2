@@ -11,12 +11,12 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(site.businessUrl),
   title: {
-    default: `${site.brand}${site.tld} | Frontend engineer and UI/UX designer`,
+    default: `${site.brand}${site.tld} | weebsite & UI/UX design services`,
     template: `%s | ${site.brand}${site.tld}`,
   },
   description: site.description,
   openGraph: {
-    title: `${site.brand}${site.tld} | Frontend engineer and UI/UX designer`,
+    title: `${site.brand}${site.tld} | weebsite & UI/UX design services`,
     description: site.description,
     type: "website",
     url: site.businessUrl,
@@ -33,7 +33,6 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // next-themes writes the theme class onto <html> before hydration, hence suppressHydrationWarning.
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen">
         <Providers>
@@ -43,7 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          {/* Background and nav live in the layout, so they persist across / and /lab. */}
           <FluidBackground />
           <Header />
           {children}
