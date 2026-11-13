@@ -1,8 +1,8 @@
-import { PALETTE } from "@/lib/palette";
+import Image from "next/image";
+import logoLight from "@/app/icon.svg";
+import logoDark from "@/app/dark.svg";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
-
-const DOTS = [PALETTE.emerald, PALETTE.violet, PALETTE.crimson, PALETTE.blue];
 
 export function Logo({
   className,
@@ -15,11 +15,22 @@ export function Logo({
     <span className={cn("group inline-flex items-center gap-2.5", className)}>
       <span
         aria-hidden="true"
-        className="grid size-[22px] grid-cols-2 gap-[3px] transition-transform duration-500 ease-out group-hover:rotate-90"
+        className="size-[22px] transition-transform duration-300 ease-out group-hover:-rotate-12 group-hover:scale-110"
       >
-        {DOTS.map((color) => (
-          <span key={color} className="rounded-full" style={{ backgroundColor: color }} />
-        ))}
+        <Image
+          src={logoLight}
+          alt=""
+          width={22}
+          height={22}
+          className="hidden size-full dark:block"
+        />
+        <Image
+          src={logoDark}
+          alt=""
+          width={22}
+          height={22}
+          className="size-full dark:hidden"
+        />
       </span>
       <span className="font-display text-[17px] font-semibold tracking-tight">
         {site.brand}

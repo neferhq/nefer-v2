@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { trackById, tracks, type TrackId } from "@/lib/lab";
 import { PALETTE } from "@/lib/palette";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -35,8 +36,6 @@ export function LabProgram() {
   );
 }
 
-/* ------------------------------ Mentor card ------------------------------- */
-
 const credentials = [
   { icon: Code2, text: "Fullstack Web Developer, 4+ tahun pengalaman", color: PALETTE.emerald },
   { icon: Users, text: "Head of Mentor, GDGoC (Google Developer Groups on Campus) Telkom University", color: PALETTE.blue },
@@ -55,9 +54,15 @@ function MentorCard() {
         <div className="flex items-center gap-4">
           <span
             aria-hidden="true"
-            className="aurora-fill grid size-16 shrink-0 place-items-center rounded-2xl font-display text-3xl font-semibold text-white"
+            className="aurora-fill group relative grid size-16 shrink-0 place-items-center rounded-2xl p-1.5 transition-all duration-300 hover:brightness-110 hover:ring-2 hover:ring-white/70 hover:shadow-lg hover:shadow-indigo-500/25"
           >
-            N
+            <Image
+              src="/mentor.png"
+              alt=""
+              width={52}
+              height={52}
+              className="size-full rounded-full object-cover ring-2 ring-white/25 transition-transform duration-300 group-hover:scale-105"
+            />
           </span>
           <div>
             <h3 className="font-display text-3xl font-semibold tracking-tight">Nea</h3>
