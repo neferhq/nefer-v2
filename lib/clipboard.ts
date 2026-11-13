@@ -1,4 +1,3 @@
-/** Copy text to the clipboard. Falls back to a hidden textarea where the async API is blocked. */
 export async function copyToClipboard(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);

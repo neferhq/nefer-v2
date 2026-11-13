@@ -4,7 +4,6 @@ import { motion, type MotionValue } from "framer-motion";
 
 import { PALETTE } from "@/lib/palette";
 
-/** Soft cone of light from the top edge plus a thin lamp line, tinted with the palette. */
 export function HeroBeam({ opacity }: { opacity: MotionValue<number> }) {
   return (
     <motion.div

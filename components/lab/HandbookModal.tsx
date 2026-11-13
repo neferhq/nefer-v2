@@ -13,7 +13,6 @@ type Status = "checking" | "ready" | "missing";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
 
-/** Large preview of the class handbook. The PDF itself always opens in a new tab from the hero. */
 export function HandbookModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -21,12 +20,8 @@ export function HandbookModal({ open, onClose }: { open: boolean; onClose: () =>
   const [mounted, setMounted] = useState(false);
   const [status, setStatus] = useState<Status>("checking");
 
-  // Portal target only exists in the browser.
   useEffect(() => setMounted(true), []);
 
-  // Lock page scroll, make the rest of the page inert, move focus into the dialog, and restore it all on close.
-  // `inert` matters because key events inside the PDF iframe never reach our Tab handler, so
-  // without it focus could escape the dialog through the frame.
   useEffect(() => {
     if (!open) return;
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -43,14 +38,12 @@ export function HandbookModal({ open, onClose }: { open: boolean; onClose: () =>
 
     closeRef.current?.focus();
     return () => {
-      // Order matters: the trigger must be interactive again before focus returns to it.
       inerted.forEach((el) => el.removeAttribute("inert"));
       unlock();
       previouslyFocused?.focus?.();
     };
   }, [open]);
 
-  // Check the file exists so a missing handbook shows a helpful message instead of a 404 page in the frame.
   useEffect(() => {
     if (!open) return;
     setStatus("checking");
@@ -58,7 +51,6 @@ export function HandbookModal({ open, onClose }: { open: boolean; onClose: () =>
     fetch(lab.handbookUrl, { method: "HEAD", signal: controller.signal })
       .then((res) => setStatus(res.ok ? "ready" : "missing"))
       .catch((err) => {
-        // Network hiccup: let the browser try to render it anyway.
         if (err?.name !== "AbortError") setStatus("ready");
       });
     return () => controller.abort();
@@ -71,7 +63,6 @@ export function HandbookModal({ open, onClose }: { open: boolean; onClose: () =>
       return;
     }
     if (e.key !== "Tab") return;
-    // Keep Tab inside the dialog.
     const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
     if (items.length === 0) return;
     const first = items[0];

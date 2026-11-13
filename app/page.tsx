@@ -9,7 +9,6 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        {/* Berikutnya: Skills, Projects, Experience. Tambahkan di sini, lalu ubah `ready` di lib/site.ts. */}
         <Services />
       </main>
       <Footer />

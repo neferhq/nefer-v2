@@ -17,9 +17,7 @@ type Size = "sm" | "md" | "lg";
 interface BaseProps {
   variant?: Variant;
   size?: Size;
-  /** Classes for the face (the visible pill). */
   className?: string;
-  /** Classes for the outer element, e.g. "w-full" to stretch the button. */
   wrapperClassName?: string;
   children: ReactNode;
 }
@@ -53,10 +51,7 @@ const VARIANTS: Record<Variant, string> = {
 const GLOW =
   "conic-gradient(from 0deg, #10B981, #3B82F6, #8B5CF6, #EF4444, #10B981)";
 
-/**
- * Pill button / link. `href="#id"` scrolls through Lenis, `http(s)` links open in a new tab.
- * The primary variant gets a four-colour glow underlay on hover.
- */
+
 export function Button(props: ButtonProps) {
   const { variant = "primary", size = "md", className, wrapperClassName, children } = props;
 
@@ -101,7 +96,6 @@ export function Button(props: ButtonProps) {
     } = props;
     const isHash = href.startsWith("#");
     const isExternal = /^https?:\/\//.test(href);
-    // "/handbook.pdf" is a static file, not a page, so it must not go through the client router.
     const isFile = /\.[a-z0-9]{2,5}$/i.test(href.split(/[?#]/)[0]);
     const isRoute = href.startsWith("/") && !isFile;
 

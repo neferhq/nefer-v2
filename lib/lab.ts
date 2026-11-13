@@ -1,28 +1,18 @@
 import type { Accent } from "@/lib/palette";
 
-/* -------------------------------------------------------------------------- */
-/*  Nefer Lab: content and registration logic                                  */
-/*  Everything editable lives here. Components stay free of hard-coded copy.   */
-/* -------------------------------------------------------------------------- */
-
 export const lab = {
   name: "Nefer Lab",
-  /** International format, digits only (no +, spaces or dashes). */
   whatsapp: "6285196957554",
   whatsappDisplay: "+62 851-9695-7554",
-  /** Put the file at public/Nefer-Lab-Handbook.pdf */
   handbookUrl: "https://drive.google.com/file/d/1iv2N8Dv02mY0ZHA3zkbrII1YTsrbjsCk/view",
   badge: "Online Coding Mentorship Program",
   trial: { day: 20, hour: 19, label: "19.00 – 19.30 WIB", quota: 5 },
 } as const;
 
-/* ------------------------------- Tracks ----------------------------------- */
-
 export type TrackId = "junior" | "creator" | "developer" | "custom";
 
 export interface Track {
   id: TrackId;
-  /** Short tab label. */
   tab: string;
   name: string;
   level: string;
@@ -30,9 +20,7 @@ export interface Track {
   accent: Accent;
   summary: string;
   tools: string[];
-  /** Ordered milestones. Empty means the roadmap is built together after a consultation. */
   milestones: string[];
-  /** Exact label stored in the registration form and sent to WhatsApp. */
   formLabel: string;
 }
 
@@ -102,8 +90,6 @@ export const tracks: Track[] = [
 
 export const trackById = Object.fromEntries(tracks.map((t) => [t.id, t])) as Record<TrackId, Track>;
 
-/* ------------------------------- Packages --------------------------------- */
-
 export type PackageId = "trial" | "private" | "semi" | "adult";
 
 export interface LabPackage {
@@ -119,7 +105,6 @@ export interface LabPackage {
   highlight?: boolean;
   points: string[];
   cta: string;
-  /** Exact label stored in the registration form and sent to WhatsApp. */
   formLabel: string;
 }
 
@@ -196,13 +181,10 @@ export const classRules = [
   { icon: "timer", text: "Toleransi keterlambatan 15 menit" },
 ] as const;
 
-/* ---------------------------- Form options -------------------------------- */
-
 export const JENJANG = ["SD", "SMP", "SMA", "Mahasiswa & Umum"] as const;
 export const HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"] as const;
 export const JAM = ["18.30", "19.00", "19.30", "20.00", "20.30"] as const;
 
-/** Suggested track for each level, used until the person picks a track themselves. */
 export const JENJANG_TO_TRACK: Record<(typeof JENJANG)[number], TrackId> = {
   SD: "junior",
   SMP: "creator",
@@ -210,12 +192,9 @@ export const JENJANG_TO_TRACK: Record<(typeof JENJANG)[number], TrackId> = {
   "Mahasiswa & Umum": "custom",
 };
 
-/* ------------------------- Registration + WhatsApp ------------------------- */
-
 export interface RegistrationValues {
   namaPeserta: string;
   usiaJenjang: string;
-  /** Optional exact age in years, appended to the level when given. */
   usia: string;
   track: string;
   paket: string;
@@ -243,7 +222,6 @@ export function isTrialPackage(paket: string) {
   return paket === packageById.trial.formLabel;
 }
 
-/** Collapse whitespace and line breaks so a single-line field stays on one line in WhatsApp. */
 function oneLine(value: string) {
   return value.replace(/\s+/g, " ").trim();
 }
@@ -265,7 +243,6 @@ export function validate(v: RegistrationValues): RegistrationErrors {
   if (!v.track) errors.track = "Pilih track belajar.";
   if (!v.paket) errors.paket = "Pilih paket.";
 
-  // The free trial has a fixed slot, so the schedule fields only matter for other packages.
   if (!isTrialPackage(v.paket)) {
     if (!v.hari) errors.hari = "Pilih hari.";
     if (!v.jam) errors.jam = "Pilih jam mulai.";
@@ -277,7 +254,6 @@ export function validate(v: RegistrationValues): RegistrationErrors {
   return errors;
 }
 
-/** The next free-trial date (the 20th). Rolls to next month once this month's slot has started. */
 export function nextTrialDate(now: Date = new Date()): Date {
   const date = new Date(now.getFullYear(), now.getMonth(), lab.trial.day);
   const slotStart = new Date(now.getFullYear(), now.getMonth(), lab.trial.day, lab.trial.hour, 30);
@@ -320,5 +296,4 @@ export function buildWhatsAppUrl(message: string) {
   return `https://wa.me/${lab.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-/** Plain chat link with no prefilled text, for "talk to Admin first". */
 export const whatsappChatUrl = `https://wa.me/${lab.whatsapp}`;

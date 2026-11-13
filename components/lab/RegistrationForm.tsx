@@ -39,7 +39,6 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Order used to find the first invalid field to focus. */
 const FIELD_ORDER: (keyof RegistrationValues)[] = [
   "namaPeserta",
   "usiaJenjang",
@@ -76,20 +75,17 @@ export function RegistrationForm() {
   const [copied, setCopied] = useState(false);
   const [trialDate, setTrialDate] = useState<string | null>(null);
 
-  // Once the person picks a track themselves, stop auto-suggesting one from the level.
   const trackLocked = useRef(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const errors = useMemo(() => validate(values), [values]);
   const trial = isTrialPackage(values.paket);
 
-  // The date depends on the visitor's clock, so it is computed after mount to avoid a hydration mismatch.
   useEffect(() => {
     setTrialDate(formatDateId(nextTrialDate()));
     return () => clearTimeout(copyTimer.current);
   }, []);
 
-  // Apply a track or package chosen from the cards above.
   useEffect(() => {
     if (preset.nonce === 0) return;
     setSent(null);
@@ -136,7 +132,6 @@ export function RegistrationForm() {
     } as const;
   };
 
-  /** Returns true when the form is valid; otherwise reveals errors and focuses the first one. */
   const ensureValid = () => {
     setSubmitted(true);
     const first = FIELD_ORDER.find((k) => errors[k]);
@@ -151,8 +146,6 @@ export function RegistrationForm() {
 
     const message = buildMessage(values);
     const url = buildWhatsAppUrl(message);
-    // `noopener` means window.open always returns null, so a blocked popup can't be detected here.
-    // The confirmation state below therefore always offers a manual "Buka WhatsApp" link.
     window.open(url, "_blank", "noopener,noreferrer");
     setSent({ message, url });
   };
@@ -352,8 +345,6 @@ export function RegistrationForm() {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-
 function SentPanel({
   sent,
   copied,
@@ -418,8 +409,6 @@ function SentPanel({
   );
 }
 
-/* -------------------------------------------------------------------------- */
-
 function Field({
   id,
   label,
@@ -432,7 +421,6 @@ function Field({
   id: string;
   label: string;
   optional?: boolean;
-  /** Visually hide the label (it still names the control for screen readers). */
   srLabel?: boolean;
   hint?: string;
   error?: string;

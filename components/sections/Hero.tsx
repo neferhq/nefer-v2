@@ -13,7 +13,6 @@ import { scrollToId } from "@/lib/scroll";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** The one orchestrated moment on the page: headline lines rise out of a mask, then the rest settles in. */
 const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.11, delayChildren: 0.25 } },
@@ -38,7 +37,6 @@ const HEADLINE = [
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
 
-  // The light beam dims as the hero scrolls away.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const beamOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
@@ -62,7 +60,6 @@ export function Hero() {
 
         <h1 className="mt-8 font-display text-[clamp(2.5rem,8.4vw,7.25rem)] font-semibold leading-[0.96] tracking-[-0.035em]">
           {HEADLINE.map((line) => (
-            // Padding keeps descenders from being cut by the mask; the negative margin gives it back.
             <span key={line.text} className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
               <motion.span variants={rise} className="block">
                 <span className={line.gradient ? "gradient-text" : undefined}>{line.text}</span>
@@ -117,7 +114,6 @@ export function Hero() {
   );
 }
 
-/** Pill with a live dot. Hover or focus swaps the label; the wider label sets the width, so nothing jumps. */
 function AvailabilityBadge() {
   return (
     <button

@@ -21,7 +21,6 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** A nav entry is either a section on the current page (`id`) or a route (`href`). */
 interface NavItem {
   label: string;
   id?: string;
@@ -45,12 +44,10 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  // Reading progress, drawn as a hairline along the bottom edge of the pill.
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
-  // Highlight the link of whichever section is crossing the middle of the viewport.
   useEffect(() => {
     setActive(null);
     const targets = items
@@ -70,10 +67,8 @@ export function Header() {
     return () => io.disconnect();
   }, [items, pathname]);
 
-  // Close the mobile menu after navigating.
   useEffect(() => setOpen(false), [pathname]);
 
-  // Close the mobile menu on Escape or when the viewport grows past the breakpoint.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -94,7 +89,6 @@ export function Header() {
 
   const onLogoClick = (e: React.MouseEvent) => {
     setOpen(false);
-    // On the home page the logo scrolls to the top; elsewhere it follows the link to "/".
     if (pathname === "/") {
       e.preventDefault();
       scrollToTop();
@@ -279,10 +273,6 @@ function NavLink({
   );
 }
 
-/**
- * Link to /lab: a pill with a slowly panning four-colour border and a live dot,
- * so the sibling programme reads as a destination, not just another section.
- */
 function LabPill({ block }: { block?: boolean }) {
   return (
     <Link

@@ -2,7 +2,6 @@ import type Lenis from "lenis";
 
 let instance: Lenis | null = null;
 
-/** Called by <SmoothScroll /> so any component can scroll through Lenis. */
 export function registerLenis(lenis: Lenis | null) {
   instance = lenis;
 }
@@ -11,7 +10,6 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Scroll to a section by id, via Lenis when it is running and natively otherwise. */
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -38,7 +36,6 @@ export function scrollToTop(options: { immediate?: boolean } = {}) {
   }
 }
 
-/** Freeze page scroll (for modals). Returns a function that restores it. */
 export function lockScroll() {
   const root = document.documentElement;
   const previous = root.style.overflow;

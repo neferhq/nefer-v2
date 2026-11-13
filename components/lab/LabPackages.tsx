@@ -27,7 +27,6 @@ const RULE_ICONS: Record<(typeof classRules)[number]["icon"], LucideIcon> = {
 export function LabPackages() {
   const { choose } = useLab();
 
-  // Depends on the visitor's clock, so it is filled in after mount.
   const [trialDate, setTrialDate] = useState<string | null>(null);
   useEffect(() => setTrialDate(formatDateId(nextTrialDate())), []);
 
@@ -153,7 +152,6 @@ function PackageCard({
     </div>
   );
 
-  // The highlighted card gets an animated four-colour border (a 1px gradient frame around a solid card).
   if (pkg.highlight) {
     return (
       <Frame>

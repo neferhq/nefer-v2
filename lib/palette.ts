@@ -1,4 +1,3 @@
-/** Core four-colour palette. Single source of truth for the shader, UI accents and Tailwind. */
 export const PALETTE = {
   emerald: "#10B981",
   violet: "#8B5CF6",

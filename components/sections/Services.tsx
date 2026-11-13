@@ -183,7 +183,6 @@ export function Services() {
   );
 }
 
-/** Highlight card that points to the sibling programme at /lab. */
 function LabCard() {
   return (
     <SpotlightCard

@@ -11,7 +11,6 @@ export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
-  // The resolved theme is unknown on the server, so render an empty slot until mounted.
   useEffect(() => setMounted(true), []);
 
   const isDark = resolvedTheme !== "light";

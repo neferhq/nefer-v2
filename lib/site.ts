@@ -1,9 +1,5 @@
 import type { Accent } from "@/lib/palette";
 
-/**
- * Everything you are likely to edit lives here: brand, links, copy and packages.
- * Components stay free of hard-coded content.
- */
 export const site = {
   brand: "Nefer",
   tld: ".id",
@@ -18,10 +14,6 @@ export const site = {
     "Building fast, accessible websites and web apps for startups and growing businesses.",
 } as const;
 
-/**
- * Set `ready: true` once the section with that id exists in app/page.tsx.
- * Only ready links appear in the navigation, so there are never dead anchors.
- */
 export const navLinks = [
   { label: "Skills", id: "skills", ready: false },
   { label: "Work", id: "projects", ready: false },
@@ -29,7 +21,6 @@ export const navLinks = [
   { label: "Contact", id: "contact", ready: true },
 ] as const;
 
-/** Section links shown in the nav while on /lab. `href` links leave the page. */
 export const labNavLinks = [
   { label: "Nefer.id", href: "/" },
   { label: "Program", id: "program" },

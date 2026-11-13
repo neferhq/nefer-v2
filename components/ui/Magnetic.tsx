@@ -5,12 +5,10 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-moti
 
 interface MagneticProps {
   children: ReactNode;
-  /** How far the element follows the pointer, as a fraction of the offset from its centre. */
   strength?: number;
   className?: string;
 }
 
-/** Nudges its child toward the pointer. Disabled when the user prefers reduced motion. */
 export function Magnetic({ children, strength = 0.22, className }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();

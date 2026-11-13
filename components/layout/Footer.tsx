@@ -8,7 +8,6 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { PALETTE } from "@/lib/palette";
 import { site, socials } from "@/lib/site";
 
-/** Compact contact block. The full contact form lands in the next pass; this already works on its own. */
 export function Footer() {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);

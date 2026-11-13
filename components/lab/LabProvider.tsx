@@ -8,19 +8,16 @@ import { scrollToId } from "@/lib/scroll";
 interface Preset {
   track?: TrackId;
   paket?: PackageId;
-  /** Bumps on every choice so the form re-applies it even when the value is unchanged. */
   nonce: number;
 }
 
 interface LabContextValue {
   preset: Preset;
-  /** Preselect a track and/or package in the form, then scroll to it. */
   choose: (selection: { track?: TrackId; paket?: PackageId }) => void;
 }
 
 const LabContext = createContext<LabContextValue | null>(null);
 
-/** Lets the track tabs and package cards pre-fill the registration form further down the page. */
 export function LabProvider({ children }: { children: ReactNode }) {
   const [preset, setPreset] = useState<Preset>({ nonce: 0 });
 

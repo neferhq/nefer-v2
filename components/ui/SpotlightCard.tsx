@@ -11,18 +11,12 @@ import { cn } from "@/lib/utils";
 
 interface SpotlightCardProps {
   children: ReactNode;
-  /** Hex colour of the light that follows the pointer. */
   color?: string;
-  /** Radius of the light in px. */
   size?: number;
   className?: string;
   style?: CSSProperties;
 }
 
-/**
- * Surface with a soft light that tracks the pointer (Aceternity-style spotlight).
- * Position is written to CSS variables, so pointer movement never re-renders React.
- */
 export function SpotlightCard({
   children,
   color = "#8B5CF6",
