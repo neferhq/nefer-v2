@@ -167,7 +167,7 @@ export function HandbookModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
 
             <p className="border-t border-slate-900/10 px-5 py-2.5 text-xs text-slate-500 dark:border-white/10">
-              Pratinjau tidak tampil di HP? Gunakan tombol &ldquo;Buka di tab baru&rdquo; di hero.
+              Preview tidak tampil di HP? Gunakan tombol &ldquo;Buka di tab baru&rdquo; di hero.
             </p>
           </motion.div>
         </motion.div>

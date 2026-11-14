@@ -72,7 +72,7 @@ function MentorCard() {
 
         <ul className="mt-7 space-y-4">
           {credentials.map(({ icon: Icon, text, color }) => (
-            <li key={text} className="flex items-start gap-3 text-[15px] leading-snug text-slate-700 dark:text-slate-300">
+            <li key={text} className="flex items-start gap-3 text-[14px] leading-snug text-slate-700 dark:text-slate-300">
               <span
                 aria-hidden="true"
                 className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg"
@@ -86,10 +86,10 @@ function MentorCard() {
         </ul>
 
         <div className="mt-8">
-          <p className="text-sm font-medium">Gaya mengajar</p>
+          <p className="text-sm font-medium">Learning Style</p>
           <div
             role="img"
-            aria-label="80 persen praktik langsung, 20 persen konsep"
+            aria-label="80 Hands-On, 20% Teori"
             className="mt-3 flex h-2.5 w-full gap-1 overflow-hidden rounded-full"
           >
             <motion.span
@@ -112,14 +112,14 @@ function MentorCard() {
           <div className="mt-3 flex justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
             <span className="flex items-center gap-2">
               <span aria-hidden="true" className="size-2 rounded-full bg-brand-emerald" />
-              80% praktik langsung
+              80% Praktik
             </span>
             <span className="flex items-center gap-2">
               <span aria-hidden="true" className="size-2 rounded-full bg-brand-violet" />
-              20% konsep
+              20% Teori
             </span>
           </div>
-          <p className="mt-4 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="mt-4 text-[12px] leading-relaxed text-slate-600 dark:text-slate-400">
             Ramah untuk pemula dan komunikatif: pertanyaan apa pun boleh, dan setiap konsep langsung
             dicoba di kode.
           </p>

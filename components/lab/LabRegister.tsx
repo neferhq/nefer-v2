@@ -15,7 +15,7 @@ export function LabRegister() {
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <h2 className="font-display text-4xl font-semibold leading-[1.04] tracking-[-0.03em] sm:text-5xl">
-            Daftar ke Nefer Lab.
+            Join Nefer Lab.
           </h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-600 dark:text-slate-400">
             Tidak perlu akun. Isi form singkat, lalu lanjutkan percakapan langsung dengan Admin di

@@ -24,8 +24,8 @@ export const navLinks = [
 export const labNavLinks = [
   { label: "Nefer.id", href: "/" },
   { label: "Program", id: "program" },
-  { label: "Paket", id: "packages" },
-  { label: "Daftar", id: "register" },
+  { label: "Packages", id: "packages" },
+  { label: "Register", id: "register" },
 ] as const;
 
 export const disciplines: { label: string; accent: Accent }[] = [

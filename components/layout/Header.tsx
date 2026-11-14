@@ -135,7 +135,7 @@ export function Header() {
           <div className="hidden sm:block">
             {isLab ? (
               <Button href="#register" size="sm">
-                Daftar
+                Register Now
               </Button>
             ) : (
               <Button href={site.businessUrl} size="sm" className="gap-1.5">
@@ -211,7 +211,7 @@ export function Header() {
               <div className="p-2 pt-3 sm:hidden">
                 {isLab ? (
                   <Button href="#register" wrapperClassName="w-full" size="md">
-                    Daftar sekarang
+                    Register now
                   </Button>
                 ) : (
                   <Button href={site.businessUrl} wrapperClassName="w-full" size="md">

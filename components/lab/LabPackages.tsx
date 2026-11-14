@@ -35,7 +35,7 @@ export function LabPackages() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
           <h2 className="font-display text-4xl font-semibold leading-[1.04] tracking-[-0.03em] sm:text-5xl">
-            Mulai gratis, lanjut kalau cocok.
+            Start free, if it suits, we'll talk.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
             Coba satu sesi perkenalan dulu. Kalau cocok, pilih format belajar yang paling pas untuk
@@ -132,7 +132,7 @@ function PackageCard({
 
       <ul className="mt-6 space-y-3">
         {pkg.points.map((point) => (
-          <li key={point} className="flex items-start gap-2.5 text-[15px] leading-snug text-slate-700 dark:text-slate-300">
+          <li key={point} className="flex items-start gap-2.5 text-[13px] leading-snug text-slate-700 dark:text-slate-300">
             <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0" style={{ color }} strokeWidth={2.5} />
             {point}
           </li>
