@@ -7,8 +7,10 @@ import {
   useState,
   type ChangeEvent,
   type FormEvent,
+  type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Copy, MessageCircle, Pencil } from "lucide-react";
 
@@ -446,39 +448,229 @@ function Field({
   );
 }
 
-interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+interface SelectProps {
+  id?: string;
+  value?: string;
+  onChange?: (e: ChangeEvent<HTMLSelectElement>) => void;
+  onBlur?: () => void;
   options: { value: string; label: string }[];
   placeholder: string;
   invalid: boolean;
+  disabled?: boolean;
+  className?: string;
+  "aria-invalid"?: boolean;
+  "aria-describedby"?: string;
 }
 
-function Select({ options, placeholder, invalid, className, value, ...rest }: SelectProps) {
+function Select({
+  id,
+  value = "",
+  onChange,
+  onBlur,
+  options,
+  placeholder,
+  invalid,
+  disabled,
+  className,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
+}: SelectProps) {
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [coords, setCoords] = useState<{
+    top: number;
+    left: number;
+    width: number;
+    openUp: boolean;
+  }>({ top: 0, left: 0, width: 0, openUp: false });
+
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  const selected = options.find((o) => o.value === value);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const updatePosition = () => {
+    const el = triggerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const estimatedHeight = Math.min(options.length * 42 + 12, 252);
+    const openUp = spaceBelow < estimatedHeight && rect.top > estimatedHeight;
+
+    setCoords({
+      top: openUp ? rect.top - 6 : rect.bottom + 6,
+      left: rect.left,
+      width: rect.width,
+      openUp,
+    });
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    updatePosition();
+
+    const selectedIdx = options.findIndex((o) => o.value === value);
+    setActiveIndex(selectedIdx >= 0 ? selectedIdx : 0);
+
+    const handleOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (triggerRef.current?.contains(target) || listRef.current?.contains(target)) return;
+      setOpen(false);
+      onBlur?.();
+    };
+
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    document.addEventListener("mousedown", handleOutside);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+      document.removeEventListener("mousedown", handleOutside);
+    };
+  }, [open, options, value]);
+
+  const commit = (nextValue: string) => {
+    onChange?.({ target: { value: nextValue } } as ChangeEvent<HTMLSelectElement>);
+    setOpen(false);
+    onBlur?.();
+    triggerRef.current?.focus();
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (disabled) return;
+    if (!open) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setOpen(true);
+      }
+      return;
+    }
+
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false);
+      onBlur?.();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((i) => (i + 1) % options.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((i) => (i - 1 + options.length) % options.length);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setActiveIndex(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setActiveIndex(options.length - 1);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (activeIndex >= 0 && options[activeIndex]) {
+        commit(options[activeIndex].value);
+      }
+    } else if (e.key === "Tab") {
+      setOpen(false);
+      onBlur?.();
+    }
+  };
+
   return (
-    <div className="relative">
-      <select
-        {...rest}
-        value={value}
+    <>
+      <button
+        ref={triggerRef}
+        id={id}
+        type="button"
+        disabled={disabled}
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={id ? `${id}-listbox` : undefined}
+        aria-invalid={ariaInvalid}
+        aria-describedby={ariaDescribedBy}
+        onClick={() => setOpen((prev) => !prev)}
+        onBlur={() => {
+          if (!open) onBlur?.();
+        }}
+        onKeyDown={handleKeyDown}
         className={cn(
           INPUT,
           inputBorder(invalid),
-          "appearance-none pr-10",
-          value === "" && "text-slate-400 dark:text-slate-500",
+          "flex items-center justify-between gap-3 text-left outline-none",
+          open && !invalid && "border-brand-violet ring-2 ring-brand-violet/20",
+          !selected && "text-slate-400 dark:text-slate-500",
           className,
         )}
       >
-        <option value="" disabled>
-          {placeholder}
-        </option>
-        {options.map((o) => (
-          <option key={o.value} value={o.value} className="bg-white text-ink dark:bg-ink dark:text-slate-100">
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown
-        aria-hidden="true"
-        className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-slate-500"
-      />
-    </div>
+        <span className="truncate">{selected ? selected.label : placeholder}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={cn(
+            "size-4 shrink-0 text-slate-500 transition-transform duration-200",
+            open && "rotate-180 text-brand-violet",
+          )}
+        />
+      </button>
+
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <motion.ul
+                ref={listRef}
+                id={id ? `${id}-listbox` : undefined}
+                role="listbox"
+                initial={{ opacity: 0, y: coords.openUp ? 6 : -6, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: coords.openUp ? 6 : -6, scale: 0.98 }}
+                transition={{ duration: 0.16, ease: EASE }}
+                style={{
+                  position: "fixed",
+                  top: coords.top,
+                  left: coords.left,
+                  width: coords.width,
+                  transform: coords.openUp ? "translateY(-100%)" : undefined,
+                }}
+                className={cn(
+                  "z-50 max-h-60 overflow-y-auto rounded-2xl p-1.5 shadow-xl shadow-slate-900/10",
+                  "border border-slate-900/10 bg-white/95 backdrop-blur-xl",
+                  "dark:border-white/10 dark:bg-ink/95 dark:shadow-black/40",
+                )}
+              >
+                {options.map((o, i) => {
+                  const isSelected = o.value === value;
+                  const isHighlighted = i === activeIndex;
+                  return (
+                    <li
+                      key={o.value}
+                      role="option"
+                      aria-selected={isSelected}
+                      onMouseEnter={() => setActiveIndex(i)}
+                      onClick={() => commit(o.value)}
+                      className={cn(
+                        "flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-[15px] transition-colors",
+                        isSelected
+                          ? "bg-brand-violet/15 font-medium text-brand-violet dark:bg-brand-violet/20 dark:text-white"
+                          : isHighlighted
+                            ? "bg-slate-900/5 text-ink dark:bg-white/[0.06] dark:text-slate-100"
+                            : "text-slate-700 dark:text-slate-300",
+                      )}
+                    >
+                      <span className="truncate">{o.label}</span>
+                      {isSelected && (
+                        <Check className="size-4 shrink-0 text-brand-violet" aria-hidden="true" />
+                      )}
+                    </li>
+                  );
+                })}
+              </motion.ul>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
+    </>
   );
 }

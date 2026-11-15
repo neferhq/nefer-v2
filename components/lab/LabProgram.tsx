@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Code2, Cpu, GraduationCap, Users } from "lucide-react";
 
@@ -9,7 +10,6 @@ import { Button } from "@/components/ui/Button";
 import { trackById, tracks, type TrackId } from "@/lib/lab";
 import { PALETTE } from "@/lib/palette";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
