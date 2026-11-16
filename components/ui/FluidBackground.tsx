@@ -18,9 +18,9 @@ void main() {
 `;
 
 /**
- * Domain-warped fbm drives four colour blobs plus a thin aurora ribbon.
- * The pointer swirls the field and pulls each blob toward it by a different
- * amount, so the colours trail the cursor in layers instead of piling up.
+- Domain-warped fbm drives four colour blobs plus a thin aurora ribbon.
+- The pointer swirls the field and pulls each blob toward it by a different
+- amount, so the colours trail the cursor in layers instead of piling up.
  */
 const FRAGMENT_SHADER = /* glsl */ `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -197,14 +197,15 @@ export function FluidBackground({
 }: FluidBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
-  const themeTarget = useRef(0);
+  const themeTarget = useRef<number | null>(null);
   const redraw = useRef<(() => void) | null>(null);
   const [fallback, setFallback] = useState(false);
 
   const colorKey = colors.join("|");
 
-  // Theme changes are eased inside the render loop; this only updates the target.
+  // Theme changes are eased inside the render loop; ignore until resolvedTheme is ready.
   useEffect(() => {
+    if (!resolvedTheme) return;
     themeTarget.current = resolvedTheme === "light" ? 1 : 0;
     redraw.current?.();
   }, [resolvedTheme]);
@@ -218,6 +219,7 @@ export function FluidBackground({
       alpha: false,
       depth: false,
       stencil: false,
+      preserveDrawingBuffer: true,
       powerPreference: "low-power",
     });
     if (!gl) {
@@ -274,7 +276,11 @@ export function FluidBackground({
     let vel = 0;
     let scroll = window.scrollY / Math.max(1, window.innerHeight);
     let theme = document.documentElement.classList.contains("dark") ? 0 : 1;
-    themeTarget.current = theme;
+    if (themeTarget.current === null) {
+      themeTarget.current = theme;
+    } else {
+      theme = themeTarget.current;
+    }
     let time = reduced ? 14 : 0;
     let first = true;
 
@@ -292,21 +298,25 @@ export function FluidBackground({
     };
 
     const resize = () => {
+      const rect = canvas.getBoundingClientRect();
       const scale = Math.min(window.devicePixelRatio || 1, 1.5) * resolution;
-      const w = Math.max(2, Math.floor(canvas.clientWidth * scale));
-      const h = Math.max(2, Math.floor(canvas.clientHeight * scale));
+      const w = Math.max(2, Math.floor(rect.width * scale));
+      const h = Math.max(2, Math.floor(rect.height * scale));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
         gl.viewport(0, 0, w, h);
         gl.uniform2f(uRes, w, h);
+        // Immediately redraw on the newly cleared WebGL buffer to prevent black frames.
+        draw();
+      } else if (reduced) {
+        draw();
       }
-      if (reduced) draw();
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      target.x = e.clientX / window.innerWidth;
-      target.y = 1 - e.clientY / window.innerHeight;
+      target.x = e.clientX / Math.max(1, window.innerWidth);
+      target.y = 1 - e.clientY / Math.max(1, window.innerHeight);
       lastMove = performance.now();
     };
 
@@ -318,7 +328,7 @@ export function FluidBackground({
     let raf = 0;
     let last = performance.now();
     const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       time += dt;
 
@@ -336,7 +346,8 @@ export function FluidBackground({
 
       const speed = Math.hypot(mouse.x - px, mouse.y - py) / Math.max(dt, 1e-3);
       vel += (Math.min(speed * 0.6, 1.5) - vel) * (1 - Math.exp(-dt * 6));
-      theme += (themeTarget.current - theme) * (1 - Math.exp(-dt * 6));
+      const goalTheme = themeTarget.current ?? theme;
+      theme += (goalTheme - theme) * (1 - Math.exp(-dt * 6));
       scroll += (window.scrollY / Math.max(1, window.innerHeight) - scroll) * (1 - Math.exp(-dt * 5));
 
       draw();
@@ -345,13 +356,14 @@ export function FluidBackground({
 
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
+    window.addEventListener("resize", resize, { passive: true });
     resize();
 
     canvas.addEventListener("webglcontextlost", onContextLost);
 
     if (reduced) {
       redraw.current = () => {
-        theme = themeTarget.current;
+        theme = themeTarget.current ?? theme;
         draw();
       };
       draw();
@@ -364,6 +376,7 @@ export function FluidBackground({
       cancelAnimationFrame(raf);
       redraw.current = null;
       ro.disconnect();
+      window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       // Free GPU resources. The context itself is left alive on purpose: React Strict Mode
@@ -379,14 +392,17 @@ export function FluidBackground({
   return (
     <div
       aria-hidden="true"
-      className={cn("pointer-events-none fixed inset-0 -z-10 overflow-hidden", className)}
+      className={cn(
+        "pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#F8FAFC] dark:bg-[#090D16]",
+        className,
+      )}
     >
       {fallback ? (
         <StaticAura colors={colors} />
       ) : (
         <canvas
           ref={canvasRef}
-          className="h-full w-full opacity-0 transition-opacity duration-1000"
+          className="block h-full w-full opacity-0 transition-opacity duration-700"
         />
       )}
     </div>
@@ -398,9 +414,9 @@ function StaticAura({ colors }: { colors: readonly string[] }) {
   const [c0, c1, c2, c3] = colors;
   return (
     <div
-      className="absolute inset-0 opacity-40 dark:opacity-30"
+      className="absolute inset-0 bg-[#F8FAFC] opacity-40 dark:bg-[#090D16] dark:opacity-30"
       style={{
-        background: [
+        backgroundImage: [
           `radial-gradient(40% 35% at 18% 22%, ${c0}, transparent 70%)`,
           `radial-gradient(38% 34% at 82% 28%, ${c1}, transparent 70%)`,
           `radial-gradient(45% 38% at 55% 85%, ${c2}, transparent 70%)`,
