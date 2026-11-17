@@ -52,9 +52,10 @@ export function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
+        viewport={{ once: false}}
         className="relative mx-auto w-full max-w-6xl"
       >
-        <motion.div variants={settle}>
+        <motion.div variants={settle} viewport={{ once: false}}>
           <AvailabilityBadge />
         </motion.div>
 
@@ -78,7 +79,7 @@ export function Hero() {
           {site.tld}.
         </motion.p>
 
-        <motion.div variants={settle} className="mt-10 flex flex-wrap items-center gap-3">
+        <motion.div viewport={{ once: false}} variants={settle} className="mt-10 flex flex-wrap items-center gap-3">
           <Magnetic>
             <Button href="#projects" size="lg">
               Explore works

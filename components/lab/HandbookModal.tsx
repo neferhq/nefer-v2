@@ -87,6 +87,7 @@ export function HandbookModal({ open, onClose }: { open: boolean; onClose: () =>
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          viewport={{ once: false}}
           transition={{ duration: 0.2 }}
           className="fixed inset-0 z-[70] grid place-items-center p-3 sm:p-6"
           onKeyDown={onKeyDown}
@@ -102,6 +103,7 @@ export function HandbookModal({ open, onClose }: { open: boolean; onClose: () =>
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            viewport={{ once: false}}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="glass relative flex h-[88dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-white dark:bg-[#0b101c]"
           >

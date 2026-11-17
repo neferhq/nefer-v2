@@ -9,6 +9,7 @@ export function HeroBeam({ opacity }: { opacity: MotionValue<number> }) {
     <motion.div
       aria-hidden="true"
       style={{ opacity }}
+      viewport={{ once: false}}
       className="pointer-events-none absolute inset-x-0 top-0 h-[85%] overflow-hidden"
     >
       <div

@@ -141,6 +141,7 @@ export function Services() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
+                          viewport={{ once: false}}
                           transition={{ duration: 0.45, ease: EASE }}
                           className="overflow-hidden"
                         >

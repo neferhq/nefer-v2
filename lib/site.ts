@@ -10,8 +10,8 @@ export const site = {
     label: "Booking projects",
     hoverLabel: "Replies within 24 hours",
   },
-  description:
-    "Building fast, accessible websites and web apps for startups and growing businesses.",
+ description:
+  "Tutor coding privat untuk pemula hingga mahir (Scratch, Web, Python, AI) serta jasa pembuatan website cepat dan modern untuk bisnis maupun UMKM.",
 } as const;
 
 export const navLinks = [

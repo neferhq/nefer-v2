@@ -36,6 +36,7 @@ export function Magnetic({ children, strength = 0.22, className }: MagneticProps
     <motion.div
       ref={ref}
       style={{ x: sx, y: sy }}
+      viewport={{ once: false}}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       className={className}

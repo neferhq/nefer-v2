@@ -48,9 +48,10 @@ export function LabHero() {
         variants={container}
         initial="hidden"
         animate="show"
+        viewport={{ once: false}}
         className="relative mx-auto w-full max-w-6xl"
       >
-        <motion.div variants={settle}>
+        <motion.div viewport={{ once: false}} variants={settle}>
           <span className="glass inline-flex items-center gap-3 rounded-full py-2 pl-3.5 pr-5 text-sm text-slate-700 dark:text-slate-200">
             <span className="relative flex size-2.5" aria-hidden="true">
               <span className="absolute inset-0 animate-ping-soft rounded-full bg-brand-violet motion-reduce:hidden" />
@@ -79,7 +80,7 @@ export function LabHero() {
           mahasiswa.
         </motion.p>
 
-        <motion.div variants={settle} className="mt-10 flex flex-wrap items-center gap-3">
+        <motion.div viewport={{ once: false}} variants={settle} className="mt-10 flex flex-wrap items-center gap-3">
           <Magnetic className="w-full sm:w-auto">
             <Button href="#register" size="lg" wrapperClassName="w-full sm:w-auto">
               Register Now

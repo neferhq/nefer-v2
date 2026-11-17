@@ -168,6 +168,7 @@ export function Header() {
               id="mobile-menu"
               initial={{ opacity: 0, y: -8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false}}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.22, ease: EASE }}
               className="glass absolute left-0 right-0 top-full mt-2 origin-top rounded-3xl bg-white/90 p-2 md:hidden dark:bg-ink/90"

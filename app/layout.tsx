@@ -11,15 +11,20 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(site.businessUrl),
   title: {
-    default: `${site.brand}${site.tld} | weebsite & UI/UX design services`,
+    default: `${site.brand}${site.tld} | Coding tutor, website & UI/UX design services`,
     template: `%s | ${site.brand}${site.tld}`,
+  },
+    alternates: {
+    canonical: "/",
   },
   description: site.description,
   openGraph: {
-    title: `${site.brand}${site.tld} | weebsite & UI/UX design services`,
+    title: `${site.brand}${site.tld} | Coding tutor, website & UI/UX design services`,
     description: site.description,
     type: "website",
     url: site.businessUrl,
+    siteName: "Nefer",
+    locale: "id_ID",
   },
   twitter: { card: "summary_large_image" },
 };

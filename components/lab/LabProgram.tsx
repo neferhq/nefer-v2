@@ -40,7 +40,7 @@ const credentials = [
   { icon: Code2, text: "Fullstack Web Developer, 4+ tahun pengalaman", color: PALETTE.emerald },
   { icon: Users, text: "Head of Mentor, GDGoC (Google Developer Groups on Campus) Telkom University", color: PALETTE.blue },
   { icon: Cpu, text: "Lab Assistant, Artificial Intelligence Laboratory Telkom University", color: PALETTE.violet },
-  { icon: GraduationCap, text: "Mahasiswa Informatika, Telkom University", color: PALETTE.crimson },
+  { icon: GraduationCap, text: "Mahasiswa S1 Informatika, Telkom University", color: PALETTE.crimson },
 ];
 
 function MentorCard() {
@@ -224,6 +224,7 @@ function TracksCard() {
               key={track.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
+              viewport={{ once: false}}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.25, ease: EASE }}
             >
