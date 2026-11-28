@@ -4,7 +4,7 @@ export const lab = {
   name: "Nefer Lab",
   whatsapp: "6285196957554",
   whatsappDisplay: "+62 851-9695-7554",
-  handbookUrl: "https://drive.google.com/file/d/1iv2N8Dv02mY0ZHA3zkbrII1YTsrbjsCk/view",
+  handbookUrl: "https://drive.google.com/file/d/1SGmgGJ9W3rH1D8MmE_SjjCqKod7zmyIo/view",
   badge: "Online Coding Mentorship Program",
   trial: { day: 20, hour: 19, label: "19.00 – 19.30 WIB", quota: 5 },
 } as const;
@@ -144,14 +144,14 @@ export const packages: LabPackage[] = [
   {
     id: "semi",
     name: "Semi-Private Package",
-    audience: "2–3 anak",
+    audience: "3–4 anak",
     accent: "blue",
-    price: "Rp 260.000",
+    price: "Rp 300.000",
     priceUnit: "/ anak, 4 sesi",
-    perSession: "Rp 65.000 per sesi",
+    perSession: "Rp 75.000 per sesi",
     points: ["Cocok untuk belajar bareng saudara atau teman sekolah"],
     cta: "Pilih paket ini",
-    formLabel: "Paket Semi-Privat 2-3 Anak",
+    formLabel: "Paket Semi-Privat 3-4 Anak",
   },
   {
     id: "adult",
