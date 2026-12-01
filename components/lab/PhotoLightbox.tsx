@@ -13,7 +13,6 @@ import { PALETTE } from "@/lib/palette";
 
 interface PhotoLightboxProps {
   photos: readonly DocPhoto[];
-  /** Index into `photos`, or null when closed. */
   index: number | null;
   onClose: () => void;
   onIndexChange: (index: number) => void;
@@ -21,7 +20,6 @@ interface PhotoLightboxProps {
 
 const SWIPE_DISTANCE = 70;
 
-/** Full-screen photo viewer: arrow keys, swipe, Escape, focus trap. */
 export function PhotoLightbox({ photos, index, onClose, onIndexChange }: PhotoLightboxProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -33,7 +31,6 @@ export function PhotoLightbox({ photos, index, onClose, onIndexChange }: PhotoLi
   const open = index !== null;
   useModal(open, overlayRef, closeRef);
 
-  // Keep showing the last photo while the exit animation plays.
   const lastPhoto = useRef<DocPhoto | null>(null);
   const photo = index !== null ? (photos[index] ?? null) : null;
   if (photo) lastPhoto.current = photo;

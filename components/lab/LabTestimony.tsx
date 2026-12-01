@@ -25,11 +25,9 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Photos and reviews shown before "Tampilkan semua". */
 const PHOTO_LIMIT = 8;
 const REVIEW_LIMIT = 6;
 
-/** Tile shapes in the photo grid; `dense` flow fills any gaps. Only used on sm+ screens. */
 const TILE_SHAPES = [
   "sm:col-span-2 sm:row-span-2",
   "",
@@ -39,10 +37,6 @@ const TILE_SHAPES = [
   "sm:col-span-2",
 ];
 
-/**
- * Social proof for /lab: a photo gallery of learning sessions and rated testimonials.
- * Content comes from lib/lab-proof.ts. With no content at all, the whole section renders nothing.
- */
 export function LabTestimony() {
   const hasPhotos = docPhotos.length > 0;
   const hasReviews = testimonials.length > 0;
@@ -67,14 +61,11 @@ export function LabTestimony() {
   );
 }
 
-/* -------------------------------- Gallery --------------------------------- */
-
 function Gallery() {
   const [filter, setFilter] = useState<TrackId | "all">("all");
   const [expanded, setExpanded] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  // Only offer filters for tracks that actually have photos.
   const filterTracks = useMemo(
     () => tracks.filter((t) => docPhotos.some((p) => p.track === t.id)),
     [],
@@ -229,8 +220,6 @@ function PhotoTile({ photo, onOpen }: { photo: DocPhoto; onOpen: () => void }) {
   );
 }
 
-/* -------------------------------- Reviews --------------------------------- */
-
 function Reviews() {
   const [expanded, setExpanded] = useState(false);
   const summary = useMemo(() => ratingSummary(testimonials), []);
@@ -242,7 +231,6 @@ function Reviews() {
       <h3 className="font-display text-2xl font-semibold tracking-tight">Testimoni</h3>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-12">
-        {/* Summary */}
         <div className="glass self-start rounded-3xl p-6 sm:p-8 lg:sticky lg:top-28 lg:col-span-4">
           <p className="flex items-baseline gap-2">
             <span className="font-display text-7xl font-semibold leading-none tracking-tight">
@@ -298,7 +286,6 @@ function Reviews() {
           </div>
         </div>
 
-        {/* Cards */}
         <div className="lg:col-span-8">
           <ul className="grid items-start gap-4 md:grid-cols-2">
             <AnimatePresence initial={false}>

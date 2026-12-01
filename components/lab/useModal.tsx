@@ -6,13 +6,6 @@ import { lockScroll } from "@/lib/scroll";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
 
-/**
- * Shared behaviour for full-screen dialogs: lock page scroll, make the rest of the page `inert`,
- * focus the given element, and restore everything (including focus) when closed.
- *
- * `inert` matters because key events inside an iframe never reach our Tab handler, so without it
- * focus could escape the dialog through the frame.
- */
 export function useModal(
   open: boolean,
   overlayRef: RefObject<HTMLElement | null>,
@@ -34,17 +27,13 @@ export function useModal(
 
     initialFocusRef.current?.focus();
     return () => {
-      // Order matters: the trigger must be interactive again before focus returns to it.
       inerted.forEach((el) => el.removeAttribute("inert"));
       unlock();
       previouslyFocused?.focus?.();
     };
-    // The refs are stable objects; only `open` should re-run this.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 }
 
-/** Escape closes the dialog; Tab and Shift+Tab wrap inside `container`. Returns true when handled. */
 export function handleModalKeys(
   e: KeyboardEvent<HTMLElement>,
   container: HTMLElement | null,

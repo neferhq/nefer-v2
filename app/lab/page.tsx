@@ -19,10 +19,6 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", url: "/lab" },
 };
 
-/**
- * nefer.id/lab. The fluid background and the nav come from app/layout.tsx.
- * <LabProvider /> lets the track tabs and package cards pre-fill the registration form.
- */
 export default function LabPage() {
   return (
     <LabProvider>
@@ -30,7 +26,6 @@ export default function LabPage() {
         <LabHero />
         <LabProgram />
         <LabPackages />
-        {/* Renders nothing until lib/lab-proof.ts has photos or testimonials. */}
         <LabTestimony />
         <LabRegister />
       </main>

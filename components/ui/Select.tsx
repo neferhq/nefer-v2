@@ -39,7 +39,6 @@ export function Select({
 
   const selected = options.find((opt) => opt.value === value);
 
-  // Tutup dropdown saat klik di luar atau tekan Escape
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
