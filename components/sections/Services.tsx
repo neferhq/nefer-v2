@@ -21,7 +21,6 @@ export function Services() {
   return (
     <section id="services" className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:py-36">
       <div className="glass relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] p-6 sm:p-10 lg:p-14">
-        {/* Aura behind the panel takes the colour of the package that is open. */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-32 size-[28rem] rounded-full opacity-25 blur-[110px] transition-[background-color] duration-700 dark:opacity-30"
@@ -34,7 +33,6 @@ export function Services() {
         />
 
         <div className="relative grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Pitch */}
           <div className="lg:col-span-5">
             <h2 className="font-display text-4xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
               Let&rsquo;s build together.
@@ -77,7 +75,6 @@ export function Services() {
             </div>
           </div>
 
-          {/* Packages */}
           <ul className="space-y-3 lg:col-span-7" aria-label="Service packages">
             {packages.map((pkg) => {
               const isOpen = pkg.id === openId;

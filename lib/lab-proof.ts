@@ -1,46 +1,24 @@
 import { lab, type TrackId } from "@/lib/lab";
 
-/* -------------------------------------------------------------------------- */
-/*  Nefer Lab: dokumentasi belajar dan testimoni                               */
-/*                                                                            */
-/*  Ini satu-satunya file yang perlu kamu edit untuk mengisi bagian tersebut.  */
-/*  Selama kedua daftar di bawah kosong, bagian "Testimoni" tidak tampil di    */
-/*  halaman maupun di navigasi. Begitu ada isinya, ia muncul otomatis.         */
-/* -------------------------------------------------------------------------- */
-
 export interface DocPhoto {
-  /** ID unik, bebas, tanpa spasi. */
   id: string;
-  /** Path dari folder public/, misalnya "/lab/dokumentasi/sesi-3.jpg". */
   src: string;
-  /** Deskripsi gambar untuk pembaca layar. Jelaskan isi fotonya. */
   alt: string;
-  /** Teks singkat yang tampil di atas foto dan di lightbox. */
   caption: string;
-  /** Opsional: untuk filter dan warna label. */
   track?: TrackId;
-  /** Opsional: "2026-12" atau "2026-12-20". */
   date?: string;
 }
 
 export interface Testimonial {
   id: string;
   name: string;
-  /** Misalnya "Orang tua Rafi (12 tahun)" atau "Murid Developer Track". */
   role: string;
   rating: 1 | 2 | 3 | 4 | 5;
   quote: string;
   track?: TrackId;
-  /** Opsional: "2026-12" atau "2026-12-20". */
   date?: string;
 }
 
-/**
- * Foto dokumentasi sesi belajar. Taruh file gambar di `public/lab/dokumentasi/`.
- *
- * Penting: kalau ada anak di foto, pastikan orang tua/wali sudah setuju fotonya dipublikasikan.
- * Foto layar (hasil project, kode, game) lebih aman daripada foto wajah.
- */
 export const docPhotos: DocPhoto[] = [
   {
     id: "dev-sesi-backend-api",
@@ -76,10 +54,6 @@ export const docPhotos: DocPhoto[] = [
   },
 ];
 
-/**
- * Testimoni asli dari murid atau orang tua. Pakai kata-kata mereka apa adanya, dan minta izin
- * sebelum menampilkan nama.
- */
 export const testimonials: Testimonial[] = [
   {
     id: "ahmad-developer-track",
@@ -113,16 +87,11 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-/** True when there is anything to show, so the section and its nav link can hide themselves. */
 export const hasProof = docPhotos.length > 0 || testimonials.length > 0;
-
-/* ------------------------------- Helpers ---------------------------------- */
 
 export interface RatingSummary {
   count: number;
-  /** 0 when there are no reviews. */
   average: number;
-  /** Counts per star value, from 5 down to 1. */
   distribution: { stars: 1 | 2 | 3 | 4 | 5; count: number }[];
 }
 
@@ -136,12 +105,10 @@ export function ratingSummary(list: readonly Testimonial[]): RatingSummary {
   return { count, average: count ? total / count : 0, distribution };
 }
 
-/** 4.857 -> "4,9" (Indonesian decimal comma). */
 export function formatAverage(value: number) {
   return value.toFixed(1).replace(".", ",");
 }
 
-/** "2026-12" or "2026-12-20" -> "Desember 2026". Returns undefined for missing or invalid input. */
 export function formatMonthYear(date?: string) {
   if (!date) return undefined;
   const d = new Date(date.length === 7 ? `${date}-01` : date);
@@ -153,7 +120,6 @@ export function formatMonthYear(date?: string) {
   }).format(d);
 }
 
-/** WhatsApp link with a fill-in template, so students or parents can send a testimonial to Admin. */
 export function buildTestimonialInviteUrl() {
   const message = [
     "Halo Admin Nefer Lab! Saya ingin mengirim testimoni:",

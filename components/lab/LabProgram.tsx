@@ -129,8 +129,6 @@ function MentorCard() {
   );
 }
 
-/* ------------------------------ Track tabs -------------------------------- */
-
 function TracksCard() {
   const { choose } = useLab();
   const [activeId, setActiveId] = useState<TrackId>("junior");
