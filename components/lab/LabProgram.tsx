@@ -57,7 +57,7 @@ function MentorCard() {
             className="aurora-fill group relative grid size-16 shrink-0 place-items-center rounded-2xl p-1.5 transition-all duration-300 hover:brightness-110 hover:ring-2 hover:ring-white/70 hover:shadow-lg hover:shadow-indigo-500/25"
           >
             <Image
-              src="/mentor.png"
+              src="/lab/mentor/mentor.png"
               alt=""
               width={52}
               height={52}
