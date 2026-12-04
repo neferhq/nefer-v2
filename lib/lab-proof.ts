@@ -26,7 +26,7 @@ export const docPhotos: DocPhoto[] = [
     alt: "Layar laptop menampilkan kode REST API dan pengujian endpoint untuk project Web & Back-End",
     caption: "Sesi Developer Track: praktik membangun REST API & database",
     track: "developer",
-    date: "2026-12",
+    date: "2026-01",
   },
   {
     id: "fs",
@@ -34,23 +34,23 @@ export const docPhotos: DocPhoto[] = [
     alt: "Tampilan aplikasi web fullstack hasil proyek murid Developer Track saat sesi code review",
     caption: "Hands-on & diskusi code review proyek web fullstack",
     track: "developer",
-    date: "2026-12",
+    date: "2026-03",
   },
   {
     id: "scratch",
     src: "/lab/dokumentasi/scratch.png",
-    alt: "Layar murid menampilkan game Catch the Fruit buatan sendiri di Scratch",
-    caption: "Sesi 3 Junior Track: game Catch the Fruit pertama",
+    alt: "Layar menampilkan game buatan sendiri di Scratch",
+    caption: "Sesi Junior Track: game pertama",
     track: "junior",
-    date: "2026-11",
+    date: "2026-05",
   },
   {
     id: "fe",
     src: "/lab/dokumentasi/fe.png",
     alt: "Tampilan desain dan kode landing page responsif buatan murid Creator Track",
-    caption: "Creator Track: merancang dan mempublikasikan landing page",
+    caption: "Creator Track: merancang landing page",
     track: "creator",
-    date: "2026-11",
+    date: "2026-02",
   },
 ];
 
