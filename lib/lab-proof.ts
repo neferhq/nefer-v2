@@ -21,6 +21,14 @@ export interface Testimonial {
 
 export const docPhotos: DocPhoto[] = [
   {
+    id: "ft1",
+    src: "/lab/dokumentasi/ft1.png",
+    alt: "Layar menampilkan game buatan sendiri di Scratch",
+    caption: "Sesi Free Trial: Game Pertama",
+    track: "junior",
+    date: "2026-12",
+  },
+  {
     id: "db",
     src: "/lab/dokumentasi/db.png",
     alt: "Layar laptop menampilkan kode REST API dan pengujian endpoint untuk project Web & Back-End",
@@ -35,14 +43,6 @@ export const docPhotos: DocPhoto[] = [
     caption: "Hands-on & diskusi code review proyek web fullstack",
     track: "developer",
     date: "2026-03",
-  },
-  {
-    id: "scratch",
-    src: "/lab/dokumentasi/scratch.png",
-    alt: "Layar menampilkan game buatan sendiri di Scratch",
-    caption: "Sesi Junior Track: game pertama",
-    track: "junior",
-    date: "2026-05",
   },
   {
     id: "fe",
@@ -62,7 +62,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     quote:
       "Seneng banget kak bisa konsisten belajar di Nefer Lab sampai dapat apresiasi kayak gini. Banyak hal baru yang aku pelajari di Web & Back-End, dan ngerasa pelan-pelan skill coding-ku makin berkembang. Semoga ke depannya bisa terus konsisten bikin proyek yang lebih keren lagi!",
-    track: "developer",
+    track: "creator",
     date: "2026-03",
   },
   {
@@ -84,6 +84,16 @@ export const testimonials: Testimonial[] = [
       "Selama mengikuti mentoring dari awal, saya mendapatkan banyak wawasan baru terutama di bidang Web & Back-End. Materi yang diberikan kakak mentor juga terstruktur dan relevan dengan praktik pemrograman saat ini. Ilmu tanpa penerapan itu rugi, karena metode belajar terbaik memang langsung praktik (learning by doing)!",
     track: "developer",
     date: "2026-01",
+  },
+  {
+    id: "ortu-junior-track-01",
+    name: "Bunda Ika (Adik Vano)",
+    role: "10 Tahun (Free Trial Coding Scratch)",
+    rating: 5,
+    quote:
+      "Mentor nya menyenangkan, cpt bisa ditangkap arahanny oleh bocil 🫰🏻",
+    track: "junior",
+    date: "2026-12",
   },
 ];
 
