@@ -43,6 +43,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const FIELD_ORDER: (keyof RegistrationValues)[] = [
   "namaPeserta",
+  "namaOrtu",
   "usiaJenjang",
   "usia",
   "track",
@@ -81,26 +82,33 @@ export function RegistrationForm() {
   const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const errors = useMemo(() => validate(values), [values]);
-  const trial = isTrialPackage(values.paket);
+  const isTrialClosed = Boolean(packages.find((p) => p.id === "trial")?.disabled);
+  const trial = !isTrialClosed && isTrialPackage(values.paket);
 
   useEffect(() => {
-    setTrialDate(formatDateId(nextTrialDate()));
+    if (!isTrialClosed) {
+      setTrialDate(formatDateId(nextTrialDate()));
+    }
     return () => clearTimeout(copyTimer.current);
-  }, []);
+  }, [isTrialClosed]);
 
   useEffect(() => {
     if (preset.nonce === 0) return;
     setSent(null);
+    const presetPkg = preset.paket ? packageById[preset.paket] : undefined;
     setValues((prev) => ({
       ...prev,
       track: preset.track ? trackById[preset.track].formLabel : prev.track,
-      paket: preset.paket ? packageById[preset.paket].formLabel : prev.paket,
+      paket: presetPkg && !presetPkg.disabled ? presetPkg.formLabel : prev.paket,
     }));
     if (preset.track) trackLocked.current = true;
   }, [preset]);
 
   const set = <K extends keyof RegistrationValues>(key: K, value: RegistrationValues[K]) => {
     setValues((prev) => {
+      if (key === "paket" && packages.find((p) => p.formLabel === value)?.disabled) {
+        return prev;
+      }
       const next = { ...prev, [key]: value };
       if (key === "usiaJenjang" && !trackLocked.current) {
         const suggested = JENJANG_TO_TRACK[value as (typeof JENJANG)[number]];
@@ -178,7 +186,6 @@ export function RegistrationForm() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            viewport={{ once: false}}
             transition={{ duration: 0.35, ease: EASE }}
           >
             <SentPanel
@@ -200,17 +207,40 @@ export function RegistrationForm() {
             className="space-y-5"
             aria-label="Form pendaftaran Nefer Lab"
           >
-            <Field id={fieldId("namaPeserta")} label="Nama lengkap peserta" error={errorOf("namaPeserta")}>
-              <input
-                {...bind("namaPeserta")}
-                {...aria("namaPeserta")}
-                type="text"
-                autoComplete="name"
-                maxLength={LIMITS.nama}
-                placeholder="Nama murid atau pendaftar"
-                className={cn(INPUT, inputBorder(!!errorOf("namaPeserta")))}
-              />
-            </Field>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field
+                id={fieldId("namaPeserta")}
+                label="Nama lengkap peserta"
+                error={errorOf("namaPeserta")}
+              >
+                <input
+                  {...bind("namaPeserta")}
+                  {...aria("namaPeserta")}
+                  type="text"
+                  autoComplete="name"
+                  maxLength={LIMITS.nama}
+                  placeholder="Nama murid atau pendaftar"
+                  className={cn(INPUT, inputBorder(!!errorOf("namaPeserta")))}
+                />
+              </Field>
+
+              <Field
+                id={fieldId("namaOrtu")}
+                label="Nama orang tua / wali"
+                optional
+                error={errorOf("namaOrtu")}
+                hint="Kosongkan jika mendaftar untuk 18+ / mandiri."
+              >
+                <input
+                  {...bind("namaOrtu")}
+                  {...aria("namaOrtu", true)}
+                  type="text"
+                  maxLength={LIMITS.nama}
+                  placeholder="Nama orang tua atau wali"
+                  className={cn(INPUT, inputBorder(!!errorOf("namaOrtu")))}
+                />
+              </Field>
+            </div>
 
             <div className="grid gap-5 sm:grid-cols-[1fr_9rem]">
               <Field id={fieldId("usiaJenjang")} label="Jenjang" error={errorOf("usiaJenjang")}>
@@ -256,7 +286,13 @@ export function RegistrationForm() {
                 {...bind("paket")}
                 {...aria("paket")}
                 placeholder="Pilih paket"
-                options={packages.map((p) => ({ value: p.formLabel, label: p.formLabel }))}
+                options={packages.map((p) => ({
+                  value: p.formLabel,
+                  label: p.disabled
+                    ? `${p.formLabel} (${p.closedNote ?? "Ditutup sementara"})`
+                    : p.formLabel,
+                  disabled: Boolean(p.disabled),
+                }))}
                 invalid={!!errorOf("paket")}
               />
             </Field>
@@ -449,12 +485,18 @@ function Field({
   );
 }
 
+interface SelectOption {
+  value: string;
+  label: string;
+  disabled?: boolean;
+}
+
 interface SelectProps {
   id?: string;
   value?: string;
   onChange?: (e: ChangeEvent<HTMLSelectElement>) => void;
   onBlur?: () => void;
-  options: { value: string; label: string }[];
+  options: SelectOption[];
   placeholder: string;
   invalid: boolean;
   disabled?: boolean;
@@ -515,12 +557,13 @@ function Select({
     if (!open) return;
     updatePosition();
 
-    const selectedIdx = options.findIndex((o) => o.value === value);
-    setActiveIndex(selectedIdx >= 0 ? selectedIdx : 0);
+    const selectedIdx = options.findIndex((o) => o.value === value && !o.disabled);
+    const firstEnabledIdx = options.findIndex((o) => !o.disabled);
+    setActiveIndex(selectedIdx >= 0 ? selectedIdx : firstEnabledIdx);
 
     const handleOutside = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (triggerRef.current?.contains(target) || listRef.current?.contains(target)) return;
+      if (!(e.target instanceof Node)) return;
+      if (triggerRef.current?.contains(e.target) || listRef.current?.contains(e.target)) return;
       setOpen(false);
       onBlur?.();
     };
@@ -536,10 +579,25 @@ function Select({
   }, [open, options, value]);
 
   const commit = (nextValue: string) => {
+    const opt = options.find((o) => o.value === nextValue);
+    if (!opt || opt.disabled) return;
     onChange?.({ target: { value: nextValue } } as ChangeEvent<HTMLSelectElement>);
     setOpen(false);
     onBlur?.();
     triggerRef.current?.focus();
+  };
+
+  const moveActive = (start: number, step: 1 | -1) => {
+    if (!options.some((o) => !o.disabled)) return;
+    let idx = start < 0 ? (step === 1 ? -1 : 0) : start;
+    for (let n = 0; n < options.length; n++) {
+      idx = (idx + step + options.length) % options.length;
+      const opt = options[idx];
+      if (opt && !opt.disabled) {
+        setActiveIndex(idx);
+        return;
+      }
+    }
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -558,20 +616,28 @@ function Select({
       onBlur?.();
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((i) => (i + 1) % options.length);
+      moveActive(activeIndex, 1);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveIndex((i) => (i - 1 + options.length) % options.length);
+      moveActive(activeIndex, -1);
     } else if (e.key === "Home") {
       e.preventDefault();
-      setActiveIndex(0);
+      const idx = options.findIndex((o) => !o.disabled);
+      if (idx >= 0) setActiveIndex(idx);
     } else if (e.key === "End") {
       e.preventDefault();
-      setActiveIndex(options.length - 1);
+      for (let i = options.length - 1; i >= 0; i--) {
+        const opt = options[i];
+        if (opt && !opt.disabled) {
+          setActiveIndex(i);
+          break;
+        }
+      }
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      if (activeIndex >= 0 && options[activeIndex]) {
-        commit(options[activeIndex].value);
+      const activeOpt = activeIndex >= 0 ? options[activeIndex] : undefined;
+      if (activeOpt && !activeOpt.disabled) {
+        commit(activeOpt.value);
       }
     } else if (e.key === "Tab") {
       setOpen(false);
@@ -643,25 +709,38 @@ function Select({
               >
                 {options.map((o, i) => {
                   const isSelected = o.value === value;
-                  const isHighlighted = i === activeIndex;
+                  const isOptionDisabled = Boolean(o.disabled);
+                  const isHighlighted = i === activeIndex && !isOptionDisabled;
                   return (
                     <li
                       key={o.value}
                       role="option"
                       aria-selected={isSelected}
-                      onMouseEnter={() => setActiveIndex(i)}
-                      onClick={() => commit(o.value)}
+                      aria-disabled={isOptionDisabled || undefined}
+                      onMouseEnter={() => {
+                        if (!isOptionDisabled) setActiveIndex(i);
+                      }}
+                      onClick={(e) => {
+                        if (isOptionDisabled) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          return;
+                        }
+                        commit(o.value);
+                      }}
                       className={cn(
-                        "flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-[15px] transition-colors",
-                        isSelected
-                          ? "bg-brand-violet/15 font-medium text-brand-violet dark:bg-brand-violet/20 dark:text-white"
-                          : isHighlighted
-                            ? "bg-slate-900/5 text-ink dark:bg-white/[0.06] dark:text-slate-100"
-                            : "text-slate-700 dark:text-slate-300",
+                        "flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-[15px] transition-colors",
+                        isOptionDisabled
+                          ? "cursor-not-allowed select-none text-slate-400 opacity-50 dark:text-slate-500"
+                          : isSelected
+                            ? "cursor-pointer bg-brand-violet/15 font-medium text-brand-violet dark:bg-brand-violet/20 dark:text-white"
+                            : isHighlighted
+                              ? "cursor-pointer bg-slate-900/5 text-ink dark:bg-white/[0.06] dark:text-slate-100"
+                              : "cursor-pointer text-slate-700 dark:text-slate-300",
                       )}
                     >
                       <span className="truncate">{o.label}</span>
-                      {isSelected && (
+                      {isSelected && !isOptionDisabled && (
                         <Check className="size-4 shrink-0 text-brand-violet" aria-hidden="true" />
                       )}
                     </li>

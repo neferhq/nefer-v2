@@ -106,6 +106,8 @@ export interface LabPackage {
   points: string[];
   cta: string;
   formLabel: string;
+  disabled?: boolean;
+  closedNote?: string;
 }
 
 export const packages: LabPackage[] = [
@@ -115,12 +117,15 @@ export const packages: LabPackage[] = [
     audience: "Free trial",
     accent: "emerald",
     price: "Gratis",
+    badge: "Ditutup sementara",
+    disabled: true,
+    closedNote: "Dibuka lagi Februari",
     points: [
       `Setiap tanggal ${lab.trial.day}, pukul ${lab.trial.label}`,
       `Kuota terbatas: ${lab.trial.quota} peserta per bulan`,
       "Membuat 1 mini-game interaktif tanpa instalasi berat",
     ],
-    cta: "Daftar sesi gratis",
+    cta: "Pendaftaran ditutup",
     formLabel: "Free Trial Tgl 20 - Gratis",
   },
   {
@@ -194,6 +199,7 @@ export const JENJANG_TO_TRACK: Record<(typeof JENJANG)[number], TrackId> = {
 
 export interface RegistrationValues {
   namaPeserta: string;
+  namaOrtu: string;
   usiaJenjang: string;
   usia: string;
   track: string;
@@ -207,6 +213,7 @@ export type RegistrationErrors = Partial<Record<keyof RegistrationValues, string
 
 export const EMPTY_VALUES: RegistrationValues = {
   namaPeserta: "",
+  namaOrtu: "",
   usiaJenjang: "",
   usia: "",
   track: "",
@@ -232,7 +239,11 @@ export function validate(v: RegistrationValues): RegistrationErrors {
 
   if (nama.length < 2) errors.namaPeserta = "Tulis nama lengkap peserta (minimal 2 huruf).";
   else if (nama.length > LIMITS.nama) errors.namaPeserta = `Maksimal ${LIMITS.nama} karakter.`;
-
+  const namaOrtu = v.namaOrtu.trim();
+    if (namaOrtu.length > LIMITS.nama) {
+      errors.namaOrtu = `Maksimal ${LIMITS.nama} karakter.`;
+    }
+  
   if (!v.usiaJenjang) errors.usiaJenjang = "Pilih jenjang peserta.";
 
   if (v.usia) {
@@ -277,11 +288,15 @@ export function buildSchedule(v: RegistrationValues, now: Date = new Date()) {
 export function buildMessage(v: RegistrationValues, now: Date = new Date()) {
   const jenjang = v.usia ? `${v.usiaJenjang} (${Number(v.usia)} tahun)` : v.usiaJenjang;
   const catatan = v.catatan.trim();
+    const namaOrtuLine = v.namaOrtu.trim()
+      ? `Nama Orang Tua/Wali: ${v.namaOrtu.trim()}\n`
+      : "";
 
   return [
     "Halo Admin Nefer Lab! Saya ingin mendaftar program coding mentorship:",
     "",
     `• Nama Peserta: ${oneLine(v.namaPeserta)}`,
+    namaOrtuLine,    
     `• Usia / Jenjang: ${jenjang}`,
     `• Pilihan Track: ${v.track}`,
     `• Pilihan Paket: ${v.paket}`,

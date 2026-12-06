@@ -27,19 +27,28 @@ const RULE_ICONS: Record<(typeof classRules)[number]["icon"], LucideIcon> = {
 export function LabPackages() {
   const { choose } = useLab();
 
+  const isTrialClosed = Boolean(packages.find((p) => p.id === "trial")?.disabled);
   const [trialDate, setTrialDate] = useState<string | null>(null);
-  useEffect(() => setTrialDate(formatDateId(nextTrialDate())), []);
+
+  useEffect(() => {
+    if (!isTrialClosed) {
+      setTrialDate(formatDateId(nextTrialDate()));
+    }
+  }, [isTrialClosed]);
 
   return (
     <section id="packages" className="relative scroll-mt-24 px-4 py-20 sm:px-6 lg:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
           <h2 className="font-display text-4xl font-semibold leading-[1.04] tracking-[-0.03em] sm:text-5xl">
-            Start free, if it suits, we'll talk.
+            {isTrialClosed
+              ? "Pick the format that fits best."
+              : "Start free, if it suits, we'll talk."}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-            Coba satu sesi perkenalan dulu. Kalau cocok, pilih format belajar yang paling pas untuk
-            peserta.
+            {isTrialClosed
+              ? "Sesi free trial sedang ditutup sementara dan dibuka lagi Februari. Sementara itu, langsung pilih format belajar yang paling pas untuk peserta."
+              : "Coba satu sesi perkenalan dulu. Kalau cocok, pilih format belajar yang paling pas untuk peserta."}
           </p>
         </div>
 
@@ -47,10 +56,13 @@ export function LabPackages() {
           {packages.map((pkg) => (
             <li key={pkg.id} className="flex">
               <PackageCard
-                pkg={pkg}
-                nextDate={pkg.id === "trial" ? trialDate : null}
-                onChoose={() => choose({ paket: pkg.id })}
-              />
+                  pkg={pkg}
+                  nextDate={pkg.id === "trial" && !pkg.disabled ? trialDate : null}
+                  onChoose={() => {
+                    if (pkg.disabled) return;
+                    choose({ paket: pkg.id });
+                  }}
+                />
             </li>
           ))}
         </ul>
@@ -84,6 +96,7 @@ function PackageCard({
   onChoose: () => void;
 }) {
   const color = PALETTE[pkg.accent];
+  const isDisabled = Boolean(pkg.disabled);
 
   const body = (
     <div className="flex h-full flex-col p-6">
@@ -94,14 +107,29 @@ function PackageCard({
         </div>
         <span
           aria-hidden="true"
-          className="mt-1.5 size-3 shrink-0 rounded-full"
-          style={{ backgroundColor: color, boxShadow: `0 0 16px 1px ${color}aa` }}
+          className={cn(
+            "mt-1.5 size-3 shrink-0 rounded-full",
+            isDisabled && "bg-slate-400 dark:bg-slate-600"
+          )}
+          style={
+            isDisabled
+              ? undefined
+              : { backgroundColor: color, boxShadow: `0 0 16px 1px ${color}aa` }
+          }
         />
       </div>
 
       {pkg.badge && (
-        <p className="mt-4 inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-medium"
-          style={{ backgroundColor: `${color}26`, boxShadow: `inset 0 0 0 1px ${color}66` }}
+        <p
+          className={cn(
+            "mt-4 inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-medium",
+            isDisabled && "bg-slate-200/80 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+          )}
+          style={
+            isDisabled
+              ? undefined
+              : { backgroundColor: `${color}26`, boxShadow: `inset 0 0 0 1px ${color}66` }
+          }
         >
           {pkg.badge}
         </p>
@@ -124,16 +152,33 @@ function PackageCard({
         )}
       </div>
 
-      {nextDate && (
-        <p className="mt-4 w-fit rounded-full bg-brand-emerald/15 px-3 py-1 text-xs font-medium text-slate-800 dark:text-emerald-200">
-          Sesi berikutnya: {nextDate}
+      {pkg.closedNote ? (
+        <p className="mt-4 w-fit rounded-full bg-amber-500/15 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-200">
+          {pkg.closedNote}
         </p>
+      ) : (
+        nextDate && (
+          <p className="mt-4 w-fit rounded-full bg-brand-emerald/15 px-3 py-1 text-xs font-medium text-slate-800 dark:text-emerald-200">
+            Sesi berikutnya: {nextDate}
+          </p>
+        )
       )}
 
       <ul className="mt-6 space-y-3">
         {pkg.points.map((point) => (
-          <li key={point} className="flex items-start gap-2.5 text-[13px] leading-snug text-slate-700 dark:text-slate-300">
-            <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0" style={{ color }} strokeWidth={2.5} />
+          <li
+            key={point}
+            className="flex items-start gap-2.5 text-[13px] leading-snug text-slate-700 dark:text-slate-300"
+          >
+            <Check
+              aria-hidden="true"
+              className={cn(
+                "mt-0.5 size-4 shrink-0",
+                isDisabled && "text-slate-400 dark:text-slate-500"
+              )}
+              style={isDisabled ? undefined : { color }}
+              strokeWidth={2.5}
+            />
             {point}
           </li>
         ))}
@@ -143,8 +188,10 @@ function PackageCard({
         <Button
           type="button"
           variant={pkg.highlight ? "primary" : "secondary"}
+          disabled={isDisabled}
           onClick={onChoose}
-          wrapperClassName="w-full"
+          wrapperClassName={cn("w-full", isDisabled && "cursor-not-allowed")}
+          className={cn(isDisabled && "pointer-events-none opacity-50")}
         >
           {pkg.cta}
         </Button>
@@ -156,8 +203,11 @@ function PackageCard({
     return (
       <Frame>
         <SpotlightCard
-          color={color}
-          className="h-full rounded-[calc(1.5rem-1px)] bg-white dark:bg-[#0c1220]"
+          color={isDisabled ? "transparent" : color}
+          className={cn(
+            "h-full rounded-[calc(1.5rem-1px)] bg-white dark:bg-[#0c1220]",
+            isDisabled && "opacity-75"
+          )}
         >
           {body}
         </SpotlightCard>
@@ -166,7 +216,11 @@ function PackageCard({
   }
 
   return (
-    <SpotlightCard color={color} size={340} className={cn("glass h-full w-full rounded-3xl")}>
+    <SpotlightCard
+      color={isDisabled ? "transparent" : color}
+      size={340}
+      className={cn("glass h-full w-full rounded-3xl", isDisabled && "opacity-75")}
+    >
       {body}
     </SpotlightCard>
   );
