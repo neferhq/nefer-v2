@@ -86,12 +86,22 @@ export const testimonials: Testimonial[] = [
     date: "2026-01",
   },
   {
-    id: "ortu-junior-track-01",
+    id: "ortu-free-trial-01",
     name: "Bunda Ika (Adik Vano)",
     role: "10 Tahun (Free Trial Coding Scratch)",
     rating: 5,
     quote:
       "Mentor nya menyenangkan, cpt bisa ditangkap arahanny oleh bocil 🫰🏻",
+    track: "junior",
+    date: "2026-12",
+  },
+  {
+    id: "ortu-free-trial-02",
+    name: "Bunda Lanny (Adik Jela & Adik Laje)",
+    role: "8 & 9 Tahun (Free Trial Coding Scratch)",
+    rating: 5,
+    quote:
+      "Trima kasih nefer lab trial nya, trial nya awal² mungkin masih anak'ku agak bingung, tetapi setelah mengikuti dan memperhatikan kembali sedikit² sudah mulai paham tentang coding kids ini.🙏",
     track: "junior",
     date: "2026-12",
   },
