@@ -52,6 +52,30 @@ export const docPhotos: DocPhoto[] = [
     track: "creator",
     date: "2026-02",
   },
+  {
+    id: "makecode",
+    src: "/lab/dokumentasi/makecode.png",
+    alt: "Tampilan proyek MakeCode buatan murid Junior Track",
+    caption: "Microsoft MakeCode Arcade: membuat game",
+    track: "junior",
+    date: "2026-12",
+  },
+  {
+    id: "scratch2",
+    src: "/lab/dokumentasi/scratch2.png",
+    alt: "Tampilan proyek Scratch buatan murid Junior Track",
+    caption: "Scratch: membuat game sederhana",
+    track: "junior",
+    date: "2026-12",
+  },
+  {
+    id: "python_edublocks",
+    src: "/lab/dokumentasi/python_edublocks.png",
+    alt: "Tampilan proyek Python EduBlocks buatan murid Junior Track",
+    caption: "Python EduBlocks: belajar pemrograman Python",
+    track: "junior",
+    date: "2026-12",
+  },
 ];
 
 export const testimonials: Testimonial[] = [
@@ -103,6 +127,15 @@ export const testimonials: Testimonial[] = [
     quote:
       "Trima kasih nefer lab trial nya, trial nya awal² mungkin masih anak'ku agak bingung, tetapi setelah mengikuti dan memperhatikan kembali sedikit² sudah mulai paham tentang coding kids ini.🙏",
     track: "junior",
+    date: "2026-12",
+  },
+  {
+    id: "athar-junior-track",
+    name: "Athar",
+    role: "9 Tahun (MakeCode Arcade & Python EduBlocks)",
+    rating: 5,
+    quote:
+"Seru bangeet! Dalam 4 sesi berhasil bikin game mobil balap di MakeCode Arcade, lalu lanjut belajar dasar Python (import, variabel, tipe data, input/output, for loop, random, sampai logika if-elif-else) lewat EduBlocks.",    track: "junior",
     date: "2026-12",
   },
 ];
