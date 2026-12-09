@@ -90,26 +90,6 @@ export const testimonials: Testimonial[] = [
     date: "2026-03",
   },
   {
-    id: "william-developer-track",
-    name: "William",
-    role: "18 Tahun (Fullstack & Web Dev)",
-    rating: 5,
-    quote:
-      "Nefer Lab ngasih wadah belajar yang pas banget buat pemula yang mau mulai terjun ke dunia programming & development. Di kelasnya juga ada sesi hands-on praktik langsung serta sesi diskusi sama kakak mentor yang bikin materi jauh lebih mudah dipahami. Tiada kata terlambat untuk mulai belajar hal baru!",
-    track: "developer",
-    date: "2026-02",
-  },
-  {
-    id: "kusuma-developer-track",
-    name: "Kusuma",
-    role: "18 Tahun (Web & Back-End)",
-    rating: 5,
-    quote:
-      "Selama mengikuti mentoring dari awal, saya mendapatkan banyak wawasan baru terutama di bidang Web & Back-End. Materi yang diberikan kakak mentor juga terstruktur dan relevan dengan praktik pemrograman saat ini. Ilmu tanpa penerapan itu rugi, karena metode belajar terbaik memang langsung praktik (learning by doing)!",
-    track: "developer",
-    date: "2026-01",
-  },
-  {
     id: "ortu-free-trial-01",
     name: "Bunda Ika (Adik Vano)",
     role: "10 Tahun (Free Trial Coding Scratch)",
@@ -130,13 +110,33 @@ export const testimonials: Testimonial[] = [
     date: "2026-12",
   },
   {
+    id: "kusuma-developer-track",
+    name: "Kusuma",
+    role: "18 Tahun (Web & Back-End)",
+    rating: 5,
+    quote:
+      "Selama mengikuti mentoring dari awal, saya mendapatkan banyak wawasan baru terutama di bidang Web & Back-End. Materi yang diberikan kakak mentor juga terstruktur dan relevan dengan praktik pemrograman saat ini. Ilmu tanpa penerapan itu rugi, karena metode belajar terbaik memang langsung praktik (learning by doing)!",
+    track: "developer",
+    date: "2026-01",
+  },
+  {
     id: "athar-junior-track",
     name: "Athar",
     role: "9 Tahun (MakeCode Arcade & Python EduBlocks)",
     rating: 5,
     quote:
-"Seru bangeet! Dalam 4 sesi berhasil bikin game mobil balap di MakeCode Arcade, lalu lanjut belajar dasar Python (import, variabel, tipe data, input/output, for loop, random, sampai logika if-elif-else) lewat EduBlocks.",    track: "junior",
+      "Seru bangeet! Dalam 4 sesi berhasil bikin game mobil balap di MakeCode Arcade, lalu lanjut belajar dasar Python (import, variabel, tipe data, input/output, for loop, random, sampai logika if-elif-else) lewat EduBlocks.",    track: "junior",
     date: "2026-12",
+  },
+  {
+    id: "william-developer-track",
+    name: "William",
+    role: "18 Tahun (Fullstack & Web Dev)",
+    rating: 5,
+    quote:
+      "Nefer Lab ngasih wadah belajar yang pas banget buat pemula yang mau mulai terjun ke dunia programming & development. Di kelasnya juga ada sesi hands-on praktik langsung serta sesi diskusi sama kakak mentor yang bikin materi jauh lebih mudah dipahami. Tiada kata terlambat untuk mulai belajar hal baru!",
+    track: "developer",
+    date: "2026-02",
   },
 ];
 

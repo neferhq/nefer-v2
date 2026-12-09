@@ -90,7 +90,7 @@ export const tracks: Track[] = [
 
 export const trackById = Object.fromEntries(tracks.map((t) => [t.id, t])) as Record<TrackId, Track>;
 
-export type PackageId = "trial" | "private" | "semi" | "adult";
+export type PackageId = "trial" | "private" | "semi" | "adult" | "private-60" | "private-90" | "semi-60" | "semi-90";
 
 export interface LabPackage {
   id: PackageId;
@@ -130,28 +130,60 @@ export const packages: LabPackage[] = [
     formLabel: "Free Trial Tgl 20 - Gratis",
   },
   {
-    id: "private",
-    name: "Private Package",
+    id: "private-60",
+    name: "Private 60 Menit",
+    audience: "1-on-1",
+    accent: "violet",
+    price: "Rp 260.000",
+    priceUnit: "/ 4 sesi",
+    perSession: "Rp 65.000 per sesi",
+    points: [
+      "60 menit/sesi online",
+      "Kurikulum, materi, dan tempo 100% mengikuti kecepatan belajar anak",
+      "Progress report tertulis setiap selesai sesi",
+    ],
+    cta: "Daftar sekarang",
+    formLabel: "Paket Privat 1-on-1 (60 Menit)",
+  },
+  {
+    id: "private-90",
+    name: "Private 90 Menit",
     audience: "1-on-1",
     accent: "violet",
     price: "Rp 360.000",
     priceUnit: "/ 4 sesi",
     perSession: "Rp 90.000 per sesi",
-    normalPrice: "Rp 400.000",
+    normalPrice: "Rp 380.000",
     badge: "Founding Student Promo",
     highlight: true,
     points: [
-      "Promo terbatas 3 murid pertama (hemat Rp 40.000 dari harga normal)",
+      "Promo terbatas 3 murid pertama (hemat Rp 20.000 dari harga normal)",
       "90 menit/sesi online",
       "Kurikulum, materi, dan tempo 100% mengikuti kecepatan belajar anak",
     ],
     cta: "Ambil promo",
-    formLabel: "Paket Privat 1-on-1",
+    formLabel: "Paket Privat 1-on-1 (90 Menit)",
   },
   {
-    id: "semi",
-    name: "Semi-Private Package",
-    audience: "3–4 anak",
+    id: "semi-60",
+    name: "Semi-Private 60 Menit",
+    audience: "Min. 3 anak",
+    accent: "blue",
+    price: "Rp 180.000",
+    priceUnit: "/ anak, 4 sesi",
+    perSession: "Rp 45.000 per sesi",
+    points: [
+      "60 menit/sesi online (minimal 3 anak)",
+      "Usia & level materi disetarakan agar seluruh peserta mengikuti",
+      "Jadwal fleksibel & bisa request hari bersama kelompok",
+    ],
+    cta: "Daftar grup",
+    formLabel: "Paket Semi-Privat 60 Menit (Min. 3 Anak)",
+  },
+  {
+    id: "semi-90",
+    name: "Semi-Private 90 Menit",
+    audience: "Min. 3 anak",
     accent: "blue",
     price: "Rp 276.000",
     priceUnit: "/ anak, 4 sesi",
@@ -159,12 +191,12 @@ export const packages: LabPackage[] = [
     normalPrice: "Rp 300.000",
     badge: "Promo Ajak 2 Teman",
     points: [
-      "90 menit/sesi online",
+      "90 menit/sesi online (minimal 3 anak)",
       "Usia & level materi disetarakan agar seluruh peserta mengikuti",
       "Jadwal fleksibel & bisa request hari bersama kelompok",
     ],
     cta: "Ambil promo grup",
-    formLabel: "Paket Semi-Privat 3-4 Anak",
+    formLabel: "Paket Semi-Privat 90 Menit (Min. 3 Anak)",
   },
   {
     id: "adult",
