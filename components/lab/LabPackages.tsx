@@ -52,7 +52,7 @@ export function LabPackages() {
           </p>
         </div>
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {packages.map((pkg) => (
             <li key={pkg.id} className="flex">
               <PackageCard
@@ -99,7 +99,7 @@ function PackageCard({
   const isDisabled = Boolean(pkg.disabled);
 
   const body = (
-    <div className="flex h-full flex-col p-6">
+    <div className="flex h-full flex-1 flex-col p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="font-display text-2xl font-semibold tracking-tight">{pkg.name}</h3>
@@ -199,6 +199,9 @@ function PackageCard({
     </div>
   );
 
+  const fillInner =
+    "flex flex-col [&>div:not(.pointer-events-none):not(.absolute)]:flex [&>div:not(.pointer-events-none):not(.absolute)]:flex-1 [&>div:not(.pointer-events-none):not(.absolute)]:flex-col";
+
   if (pkg.highlight) {
     return (
       <Frame>
@@ -206,6 +209,7 @@ function PackageCard({
           color={isDisabled ? "transparent" : color}
           className={cn(
             "h-full rounded-[calc(1.5rem-1px)] bg-white dark:bg-[#0c1220]",
+            fillInner,
             isDisabled && "opacity-75"
           )}
         >
@@ -219,7 +223,7 @@ function PackageCard({
     <SpotlightCard
       color={isDisabled ? "transparent" : color}
       size={340}
-      className={cn("glass h-full w-full rounded-3xl", isDisabled && "opacity-75")}
+      className={cn("glass h-full w-full rounded-3xl", fillInner, isDisabled && "opacity-75")}
     >
       {body}
     </SpotlightCard>
