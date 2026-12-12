@@ -287,15 +287,16 @@ function Reviews() {
         </div>
 
         <div className="lg:col-span-8">
-          <ul className="grid items-start gap-4 md:grid-cols-2">
+          <ul className="-mb-4 columns-1 gap-4 md:columns-2">
             <AnimatePresence initial={false}>
               {visible.map((t) => (
                 <motion.li
                   key={t.id}
-                  layout
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 12 }}
                   transition={{ duration: 0.4, ease: EASE }}
+                  className="w-full break-inside-avoid pb-4"
                 >
                   <ReviewCard review={t} />
                 </motion.li>
